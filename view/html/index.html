@@ -7,47 +7,29 @@
   </title>
   <script src="https://cdn.tailwindcss.com">
   </script>
+  <link href="../css/index.css" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
  </head>
  <body class="flex flex-col min-h-screen">
-  <!-- Header -->
-  <header class="bg-gray-700 text-white mb-12">
-   <div class="container mx-auto flex justify-between items-center py-4 px-6">
-    <div class="flex items-center">
-    <a href="index.html">
-     <img alt="Logo" class="mr-2" height="80" src="logo.png" width="80" />
-    </a> 
-     <span class="font-bold text-lg">
-      ReparaSP
-     </span>
-    </div>
-    <nav class="space-x-12">
-    <a class="hover:underline" href="index.html">
-        Home
-        </a>
-     <a class="hover:underline" href="relatos.html">
-      Relatos
-     </a>
-     <a class="hover:underline" href="relatar.html">
-      Relatar
-     </a>
-     <a class="hover:underline" href="contatos.html">
-      Contatos
-     </a>
-     <a class="hover:underline" href="sobre.html">
-      Sobre
-     </a>
-    </nav>
-    <div class="space-x-8">
-     <button class="bg-white text-gray-700 font-bold px-10 py-4 rounded">
-      Acessar
-     </button>
-     <button class="text-white font-bold px-10 py-4 rounded" style="background-color: #7180B9;">
-      Cadastre-se
-     </button>
-    </div>
-   </div>
-  </header>
+  <!-- HEADER -->
+  <header class="header">
+        <div class="logo">
+            <img src="/icons/logo.png" alt="Mapa de SP">
+            <span>ReparaSP</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="relatos.html">Relatos</a>
+            <a href="relatar.html">Relatar</a>
+            <a href="sobre.html">Sobre</a>
+        </nav>
+
+        <div class="auth-buttons">
+            <a href="#" class="btn white">Acessar</a>
+            <a href="#" class="btn blue">Cadastre-se</a>
+        </div>
+    </header>
   <!-- Main Content -->
   <main class="flex-grow container mx-auto py-8 px-6">
     <section>
@@ -100,7 +82,7 @@
     />
     <!-- Centro Paula Souza logo -->
     <img
-      src="./icons/Logo_CPS.png"
+      src="/icons/Logo_CPS.png"
       alt="Red CPS logo with text Centro Paula Souza below on white background"
       class="w-50 h-25 object-contain"
       width="120"
@@ -108,7 +90,7 @@
     />
     <!-- Etec logo -->
     <img
-      src="./icons/Logo-Etec.png"
+      src="/icons/Logo-Etec.png"
       alt="Etec logo with stylized T and text Escola Técnica Estadual on white background"
       class="w-50 h-25 object-contain"
       width="160"
@@ -199,47 +181,25 @@
 
         
   </main>
-  <!-- Footer -->
-  <footer class="bg-gray-700 text-white py-6">
-   <div class="container mx-auto flex flex-col md:flex-row justify-between items-center px-8">
-    <div class="flex items-center mb-4 md:mb-0">
-    <a href="index.html">
-     <img alt="Logo" class="mr-2" height="60" src="logo.png" width="60"/>
-    </a> 
-     <span class="font-bold text-lg">
-      ReparaSP
-     </span>
-    </div>
-    <div class="flex flex-col md:flex-row items-center space-y-0 md:space-y-0 md:space-x-5">
-     <span>
-      suporte01@gmail.com
-     </span>
-     <span>
-      +55 11 4002 8922
-     </span>
-    </div>
-    <nav class="space-x-5">
-        <a class="hover:underline" href="index.html">
-            Home
-            </a>
-         <a class="hover:underline" href="relatos.html">
-          Relatos
-         </a>
-         <a class="hover:underline" href="relatar.html">
-          Relatar
-         </a>
-         <a class="hover:underline" href="contatos.html">
-          Contatos
-         </a>
-         <a class="hover:underline" href="sobre.html">
-          Sobre
-         </a>
+  <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-left">
+            <img src="/icons/logo.png" alt="Mapa de SP">
+            <span class="footer-title">ReparaSP</span>
+            <span class="footer-email">suporte01@gmail.com</span>
+            <span class="footer-phone">+55 11 4002 8922</span>
+        </div>
+
+        <nav class="footer-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="relatos.html">Relatos</a>
+            <a href="relatar.html">Relatar</a>
+            <a href="sobre.html">Sobre</a>
         </nav>
-    </nav>
-    <span>
-        Copyright©Etec Carapicuíba, todos os direitos reservados
-    </span>
-   </div>
-  </footer>
+
+        <div class="footer-copy">
+            Copyright © Equipe ReparaSP, todos os direitos reservados
+        </div>
+    </footer>
  </body>
 </html>

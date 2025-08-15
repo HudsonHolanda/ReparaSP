@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatar</title>
+    <link href="../css/relatar.css" rel="stylesheet"/>
+</head>
+<body class="flex flex-col min-h-screen">
+  <!-- HEADER -->
+  <header class="header">
+      <div class="logo">
+          <img src="/icons/logo.png" alt="Mapa de SP">
+          <span>ReparaSP</span>
+      </div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="relatos.html">Relatos</a>
+            <a href="relatar.html" class="active">Relatar</a>
+            <a href="sobre.html">Sobre</a>
+        </nav>
+
+        <div class="auth-buttons">
+            <a href="#" class="btn white">Acessar</a>
+            <a href="#" class="btn blue">Cadastre-se</a>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <div class="container">
+            <h1><i class="fas fa-plus-circle"></i> Criar Relato</h1>
+            
+            <form class="relato-form">
+                <!-- Checkboxes -->
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    Descrição do problema
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    Detalhes
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" checked>
+                    <span class="checkmark"></span>
+                    Foto do Problema
+                </label>
+
+                <!-- Campos do formulário -->
+                <div class="form-group">
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" rows="4" placeholder="Descreva o problema..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="foto">Upload da Foto</label>
+                    <input type="file" id="foto" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Enviar Relato
+                </button>
+            </form>
+        </div>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-left">
+            <img src="/icons/logo.png" alt="Mapa de SP">
+            <span class="footer-title">ReparaSP</span>
+            <span class="footer-email">suporte01@gmail.com</span>
+            <span class="footer-phone">+55 11 4002 8922</span>
+        </div>
+
+        <nav class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="relatos.html">Relatos</a>
+            <a href="relatar.html" class="active">Relatar</a>
+            <a href="sobre.html">Sobre</a>
+        </nav>
+
+        <div class="footer-copy">
+            Copyright © Etec Carapicuíba, todos os direitos reservados
+        </div>
+    </footer>
+    
+</body>
+</html>
