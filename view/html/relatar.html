@@ -33,28 +33,68 @@
             <h1><i class="fas fa-plus-circle"></i> Criar Relato</h1>
             
             <form class="relato-form">
-                <!-- Checkboxes -->
-                <label class="checkbox-item">
-                    <input type="checkbox">
-                    <span class="checkmark"></span>
-                    Descrição do problema
-                </label>
-                <label class="checkbox-item">
-                    <input type="checkbox">
-                    <span class="checkmark"></span>
-                    Detalhes
-                </label>
-                <label class="checkbox-item">
-                    <input type="checkbox" checked>
-                    <span class="checkmark"></span>
-                    Foto do Problema
-                </label>
-
+                
                 <!-- Campos do formulário -->
                 <div class="form-group">
                     <label for="descricao">Descrição</label>
                     <textarea id="descricao" rows="4" placeholder="Descreva o problema..."></textarea>
                 </div>
+
+                <div class="form-group">
+                    <label for="endereco">Endereço</label>
+
+                    <label>
+                        CEP:
+                        <input type="text" 
+                            id="cep" 
+                            placeholder="00000-000" 
+                            maxlength="9" 
+                            required
+                            style="padding:8px; border:2px solid #ccc; border-radius:6px; font-size:14px; outline:none; width:120px;">
+                        <span id="cep-error" style="color:red;font-size:12px;display:none;">Formato inválido</span>
+                    </label>
+
+                    <label>
+                        Complemento (Opcional):
+                        <input type="text"
+                        id="complemento"
+                        placeholder="Ex: Número da residência..."
+                        maxlength="64"
+                        style="padding: 8px; border: 2px solid #ccc; border-radius: 6px; font-size: 14px; outline: none; width: 240px;"
+                    </label>
+                </div>
+
+                
+                 
+                <script>
+                (function(){
+                    const cepInput = document.getElementById("cep");
+                    const cepError = document.getElementById("cep-error");
+                    const cepRegex = /^\d{5}-\d{3}$/;
+                 
+                    cepInput.addEventListener("input", function() {
+                        let value = this.value.replace(/\D/g, "");
+                        if (value.length > 5) {
+                            value = value.replace(/(\d{5})(\d)/, "$1-$2");
+                        }
+                        this.value = value;
+                 
+                        if (this.value.length === 9) {
+                            if (cepRegex.test(this.value)) {
+                                this.style.borderColor = "green";
+                                cepError.style.display = "none";
+                            } else {
+                                this.style.borderColor = "red";
+                                cepError.style.display = "inline";
+                            }
+                        } else {
+                            this.style.borderColor = "#ccc";
+                            cepError.style.display = "none";
+                        }
+                    });
+                })();
+                </script>
+                 
 
                 <div class="form-group">
                     <label for="foto">Upload da Foto</label>
