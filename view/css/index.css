@@ -55,16 +55,13 @@
     font-weight: bold;
     text-decoration: none;
     display: inline-block;
+    width: 15rem;
 }
 
 .btn.white {
     background: white;
     color: #343d4e;
-}
-
-.btn.blue {
-    background: #7084c6;
-    color: white;
+    text-align: center;
 }
 
 /* FOOTER */

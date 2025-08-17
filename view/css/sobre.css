@@ -9,6 +9,7 @@ body {
     font-family: 'Segoe UI', Arial, sans-serif;
     background-color: #f8f9fa;
     color: #333;
+    --blue: #7084c6;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -72,16 +73,53 @@ body {
     font-weight: bold;
     text-decoration: none;
     display: inline-block;
+    width: 15rem;
 }
 
 .btn.white {
     background: white;
     color: #343d4e;
+    text-align: center;
 }
 
-.btn.blue {
-    background: #7084c6;
-    color: white;
+/* Main Content */
+/* Sections */
+.section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--blue);
+}
+
+.section p, 
+.section li {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.section ul, 
+.section ol {
+  padding-left: 1.5rem;
+}
+
+.section a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.section a:hover {
+  text-decoration: underline;
+}
+
+/* Última section sem borda */
+.section:last-child {
+  border-bottom: none;
 }
 
 /* FOOTER */

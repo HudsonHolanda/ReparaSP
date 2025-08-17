@@ -6,7 +6,7 @@
     <title>Relatos</title>
     <link href="../css/relatos.css" rel="stylesheet"/>
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
   <!-- HEADER -->
   <header class="header">
       <div class="logo">
@@ -22,101 +22,12 @@
         </nav>
 
         <div class="auth-buttons">
-            <a href="#" class="btn white">Acessar</a>
-            <a href="#" class="btn blue">Cadastre-se</a>
+            <a href="login.html" class="btn white">Iniciar Sessão</a>
         </div>
     </header>
 
     <!-- Main Content -->
     <section class="relatos" aria-labelledby="titulo-relatos">
-  <style>
-    .relatos {
-      --bg: #ffffff;
-      --text: #0f172a;           /* slate-900 */
-      --muted: #475569;          /* slate-600 */
-      --card: #ffffff;
-      --card-border: #e2e8f0;    /* slate-200 */
-      --shadow: 0 10px 20px rgba(2, 6, 23, .06);
-      --accent: #2563eb;         /* azul acessível */
-      --success: #16a34a;
-      --warning: #f59e0b;
-      --danger: #dc2626;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      background: var(--bg);
-      color: var(--text);
-      padding: clamp(16px, 3vw, 40px);
-    }
-    .relatos .header {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .relatos h2#titulo-relatos { 
-      margin: 0; 
-      font-size: clamp(24px, 4vw, 40px); 
-      letter-spacing: -0.02em; 
-      font-weight: 800; 
-      color: #ccc;
-    }
-    .relatos .sub { color: var(--muted); font-size: 0.95rem; }
-
-    /* Barra de filtros (opcional) */
-    .relatos .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-    .relatos .chip {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 12px; border: 1px solid var(--card-border); border-radius: 999px;
-      background: #fff; cursor: pointer; font-size: .9rem; color: var(--muted);
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .relatos .chip:focus-visible, .relatos .chip:hover { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,.1); color: var(--text); }
-
-    /* Grid de cards */
-    .relatos .grid { 
-      display: grid; 
-      grid-template-columns: 1fr; 
-      gap: clamp(12px, 2vw, 20px); 
-      margin-top: 16px; 
-    }
-    @media (min-width: 640px){ .relatos .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px){ .relatos .grid { grid-template-columns: repeat(3, 1fr); } }
-
-    .relatos .card { 
-      background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; overflow: clip; 
-      box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 220px; 
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .relatos .card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(2,6,23,.10); border-color: #cbd5e1; }
-
-    .relatos .thumb { aspect-ratio: 16/9; width: 100%; object-fit: cover; background: #f1f5f9; }
-
-    .relatos .body { padding: 16px clamp(14px, 2vw, 18px); display: grid; gap: 10px; flex: 1; }
-    .relatos .title { font-size: 1.1rem; font-weight: 700; line-height: 1.2; margin: 0; }
-    .relatos .desc { color: var(--muted); font-size: .95rem; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-
-    .relatos .meta { display:flex; flex-wrap: wrap; gap: 8px 12px; font-size:.85rem; color: var(--muted); }
-    .relatos .meta .dot { width:6px; height:6px; border-radius:999px; background:#94a3b8; display:inline-block; }
-
-    .relatos .tags { display:flex; flex-wrap: wrap; gap:6px; }
-    .relatos .tag { padding:4px 8px; border-radius:999px; background:#eff6ff; color:#1d4ed8; border:1px solid #dbeafe; font-size:.8rem; }
-
-    .relatos .status { font-weight:700; font-size:.85rem; }
-    .relatos .status[data-level="alta"] { color: var(--danger); }
-    .relatos .status[data-level="media"]{ color: var(--warning); }
-    .relatos .status[data-level="baixa"]{ color: var(--success); }
-
-    .relatos .footer { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top: auto; }
-    .relatos .btn {
-      display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:12px;
-      background: var(--accent); color:#fff; border: none; font-weight: 600; text-decoration: none;
-      transition: filter .15s ease, transform .05s ease; 
-    }
-    .relatos .btn:hover { filter: brightness(1.05); }
-    .relatos .btn:active { transform: translateY(1px); }
-
-    .relatos .counter { font-size:.85rem; color:var(--muted); }
-  </style>
 
   <div class="header">
     <div>
