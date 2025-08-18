@@ -7,138 +7,140 @@
     <link href="{{url('assets/css/relatar.css')}}" rel="stylesheet"/>
 </head>
 <body class="flex flex-col min-h-screen">
+
   <!-- HEADER -->
   <header class="header">
       <div class="logo">
-          <img src="{{url ('assets/img/logo.png')}}" alt="Mapa de SP">
+          <img src="{{url('assets/img/logo.png')}}" alt="Mapa de SP">
           <span>ReparaSP</span>
       </div>
 
-        <nav class="nav-links">
-            <a href="http://localhost:8000/web/index">Home</a>
-            <a href="http://localhost:8000/web/relatos">Relatos</a>
-            <a href="http://localhost:8000/web/relatar" class="active">Relatar</a>
-            <a href="http://localhost:8000/web/sobre">Sobre</a>
-        </nav>
+      <nav class="nav-links">
+          <a href="{{ url('/web/index') }}">Home</a>
+          <a href="{{ url('/web/relatos') }}">Relatos</a>
+          <a href="{{ url('/web/relatar') }}" class="active">Relatar</a>
+          <a href="{{ url('/web/sobre') }}">Sobre</a>
+      </nav>
 
-        <div class="auth-buttons">
-            <a href="http://localhost:8000/web/login" class="btn white">Iniciar Sessão</a>
-        </div>
-    </header>
+      <div class="auth-buttons">
+          <a href="{{ url('/web/login') }}" class="btn white">Iniciar Sessão</a>
+      </div>
+  </header>
 
-    <!-- Conteúdo Principal -->
-    <main class="main-content">
-        <div class="container">
-            <h1><i class="fas fa-plus-circle"></i> Criar Relato</h1>
+  <!-- Conteúdo Principal -->
+  <main class="main-content">
+      <div class="container">
+          <h1>Criar Relato</h1>
 
-            <form class="relato-form">
+          <form action="{{ route('reports.store') }}" method="POST" enctype="multipart/form-data" class="relato-form">
+              @csrf
 
-                <!-- Campos do formulário -->
-                <div class="form-group">
-                    <label>
-                        Título do Relato:
-                        <input type="text"
-                        id="titulo"
-                        placeholder="Ex: Buraco na rua..."
-                        maxlength="64"
-                        style="padding: 8px; border: 2px solid #ccc; border-radius: 6px; font-size: 14px; outline: none; width: 18rem;"
-                    </label>
-                </div>
+              <!-- Título -->
+              <div class="form-group">
+                  <label>
+                      Título do Relato:
+                      <input type="text" name="titulo" id="titulo" placeholder="Ex: Buraco na rua..." maxlength="64" required
+                             style="padding:8px; border:2px solid #ccc; border-radius:6px; font-size:14px; width:18rem;">
+                  </label>
+              </div>
 
+              <!-- Descrição -->
+              <div class="form-group">
+                  <label for="descricao">Descrição:</label>
+                  <textarea name="descricao" id="descricao" rows="4" placeholder="Descreva o problema..." required></textarea>
+              </div>
 
-                <div class="form-group">
-                    <label for="descricao">Descrição</label>
-                    <textarea id="descricao" rows="4" placeholder="Descreva o problema..."></textarea>
+              <!-- CEP e Complemento -->
+              <div class="form-group">
+                  <label>
+                      CEP:
+                      <input type="text" id="cep" name="cep" placeholder="00000000" maxlength="8" required
+                             style="padding:8px; border:2px solid #ccc; border-radius:6px; font-size:14px; width:5.5rem;">
+                      <span id="cep-error" style="color:red;font-size:12px;display:none;">Formato inválido</span>
+                  </label>
 
-                    <label for="endereco">Endereço</label>
+                  <label>
+                      Referência (Opcional):
+                      <input type="text" name="referencia" id="referencia" placeholder="Ex: Próximo ao mercado..." maxlength="64"
+                             style="padding:8px; border:2px solid #ccc; border-radius:6px; font-size:14px; width:15rem;">
+                  </label>
 
-                    <label>
-                        CEP:
-                        <input type="text"
-                            id="cep"
-                            placeholder="00000-000"
-                            maxlength="9"
-                            required
-                            style="padding:8px; border:2px solid #ccc; border-radius:6px; font-size:14px; outline:none; width:5.5rem;">
-                        <span id="cep-error" style="color:red;font-size:12px;display:none;">Formato inválido</span>
-                    </label>
+                  <!-- Campos ocultos preenchidos pelo ViaCEP -->
+                  <input type="hidden" name="logradouro" id="endereco">
+                  <input type="hidden" name="complemento" id="complemento">
+                  <input type="hidden" name="bairro" id="bairro">
+                  <input type="hidden" name="localidade" id="cidade">
+              </div>
 
-                    <label>
-                        Complemento (Opcional):
-                        <input type="text"
-                        id="complemento"
-                        placeholder="Ex: Número da residência..."
-                        maxlength="64"
-                        style="padding: 8px; border: 2px solid #ccc; border-radius: 6px; font-size: 14px; outline: none; width: 15rem;"
-                    </label>
-                </div>
+              <!-- Upload da imagem -->
+              <div class="form-group">
+                  <label for="foto">Upload da Foto:</label>
+                  <input type="file" name="imagem" id="foto" accept="image/*" required>
+              </div>
 
+              <button type="submit" class="btn-submit">Enviar Relato</button>
+          </form>
+      </div>
+  </main>
 
+  <!-- FOOTER -->
+  <footer class="footer">
+      <div class="footer-left">
+          <img src="{{url('assets/img/logo.png')}}" alt="Mapa de SP">
+          <span class="footer-title">ReparaSP</span>
+          <span class="footer-email">suporte01@gmail.com</span>
+          <span class="footer-phone">+55 11 4002 8922</span>
+      </div>
 
-                <script>
-                (function(){
-                    const cepInput = document.getElementById("cep");
-                    const cepError = document.getElementById("cep-error");
-                    const cepRegex = /^\d{5}-\d{3}$/;
+      <nav class="nav-links">
+          <a href="{{ url('/web/index') }}">Home</a>
+          <a href="{{ url('/web/relatos') }}">Relatos</a>
+          <a href="{{ url('/web/relatar') }}" class="active">Relatar</a>
+          <a href="{{ url('/web/sobre') }}">Sobre</a>
+      </nav>
 
-                    cepInput.addEventListener("input", function() {
-                        let value = this.value.replace(/\D/g, "");
-                        if (value.length > 5) {
-                            value = value.replace(/(\d{5})(\d)/, "$1-$2");
-                        }
-                        this.value = value;
+      <div class="footer-copy">
+          Copyright © Etec Carapicuíba
+      </div>
+  </footer>
 
-                        if (this.value.length === 9) {
-                            if (cepRegex.test(this.value)) {
-                                this.style.borderColor = "green";
-                                cepError.style.display = "none";
-                            } else {
-                                this.style.borderColor = "red";
-                                cepError.style.display = "inline";
-                            }
-                        } else {
-                            this.style.borderColor = "#ccc";
-                            cepError.style.display = "none";
-                        }
-                    });
-                })();
-                </script>
+  <!-- SCRIPT CEP ViaCEP
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const cepInput = document.getElementById('cep');
+    const form = document.querySelector('.relato-form');
 
+    let cepDataLoaded = false;
 
-                <div class="form-group">
-                    <label for="foto">Upload da Foto</label>
-                    <input type="file" id="foto" accept="image/*">
-                </div>
+    cepInput.addEventListener('blur', function() {
+        const cep = this.value.replace(/\D/g, '');
+        if(cep.length === 8){
+            fetch(`https://viacep.com.br/ws/${cep}/json/`)
+                .then(res => res.json())
+                .then(data => {
+                    if(!data.erro){
+                        document.getElementById('logradouro').value = data.logradouro;
+                        document.getElementById('complemento').value = data.complemento;
+                        document.getElementById('bairro').value = data.bairro;
+                        document.getElementById('localidade').value = data.localidade;
+                        cepDataLoaded = true; // dados carregados
+                    } else {
+                        alert('CEP não encontrado.');
+                        cepDataLoaded = false;
+                    }
+                });
+        }
+    });
 
-                <button type="submit" class="btn-submit">
-                    <i class="fas fa-paper-plane"></i> Enviar Relato
-                </button>
-            </form>
-        </div>
-    </main>
+    form.addEventListener('submit', function(e){
+        if(!cepDataLoaded){
+            e.preventDefault();
+            alert('Aguarde o carregamento do endereço pelo CEP antes de enviar.');
+        }
+    });
+});
 
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="footer-left">
-            <img src="{{url ('assets/img/logo.png')}}" alt="Mapa de SP">
-            <span class="footer-title">ReparaSP</span>
-            <span class="footer-email">suporte01@gmail.com</span>
-            <span class="footer-phone">+55 11 4002 8922</span>
-        </div>
-
-        <nav class="nav-links">
-            <a href="http://localhost:8000/web/index">Home</a>
-            <a href="http://localhost:8000/web/relatos">Relatos</a>
-            <a href="http://localhost:8000/web/relatar" class="active">Relatar</a>
-            <a href="http://localhost:8000/web/sobre">Sobre</a>
-        </nav>
-
-
-        <div class="footer-copy">
-            Copyright © Etec Carapicuíba, todos os direitos reservados
-        </div>
-    </footer>
+  </script>-->
 
 </body>
 </html>

@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Report extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'titulo',
+        'descricao',
+        'cep',
+        'logradouro',
+        'complemento',
+        'bairro',
+        'localidade',
+        'referencia',
+        'imagem',
+        'status',
+        'user_id'
+    ];
+}

@@ -16,9 +16,4 @@ class ViewController extends Controller
     {
         return view('web\sobre');
     }
-
-    public function relatos()
-    {
-        return view('web\relatos');
-    }
 }
