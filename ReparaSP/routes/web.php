@@ -8,11 +8,29 @@ use App\Http\Controllers\Web\AuthController;
 // Páginas estáticas
 Route::get('web/index', [ViewController::class, 'index']);
 Route::get('web/sobre', [ViewController::class, 'sobre']);
-Route::get('web/login', [AuthController::class, 'login']);
-// Relatos
-Route::get('web/relatar', [ReportController::class, 'relatar'])->name('reports.create');
-Route::post('web/relatar', [ReportController::class, 'store'])->name('reports.store');
+Route::get('/login', [AuthController::class, 'loginPage'])->name('login.page');
+
+
+// Relatos (apenas para usuários logados)
+Route::get('web/relatar', [ReportController::class, 'relatar'])
+    ->middleware('auth')
+    ->name('reports.create');
+Route::post('web/relatar', [ReportController::class, 'store'])
+    ->middleware('auth')
+    ->name('reports.store');
+
+// Listagem de relatos (pode ser pública)
 Route::get('web/relatos', [ReportController::class, 'index'])->name('reports.index');
 
+// Meus Relatos
+Route::get('web/meus-relatos', [ReportController::class, 'meusRelatos'])
+    ->middleware('auth')
+    ->name('reports.my');
+
+
+//Autenticação do usuário
+Route::post('/register', [AuthController::class, 'register'])->name('register');
+Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 

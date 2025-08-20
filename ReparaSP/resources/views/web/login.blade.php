@@ -5,50 +5,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="{{url ('/assets/css/login.css')}}">
+    <link rel="stylesheet" href="{{ url('/assets/css/login.css') }}">
     <title>Login Page</title>
 </head>
 
 <body>
 
     <div class="container" id="container">
+        <!-- SIGN UP -->
         <div class="form-container sign-up">
-            <form>
+            <form method="POST" action="{{ route('register') }}">
+                @csrf
                 <h1>Crie uma Conta</h1>
-                <!--
-                <div class="social-icons">
-                    <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
-                </div>
-                -->
                 <span>Use seu e-mail para se registrar</span>
-                <input type="text" placeholder="Nome">
-                <input type="email" placeholder="Email">
-                <input type="password" placeholder="Senha">
-                <button>Criar</button>
+                <input type="text" name="name" placeholder="Nome" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Senha" required>
+                <input type="password" name="password_confirmation" placeholder="Confirmar Senha" required>
+                <button type="submit">Criar</button>
             </form>
         </div>
+
+        <!-- SIGN IN -->
         <div class="form-container sign-in">
-            <form>
+            <form method="POST" action="{{ route('login') }}">
+                @csrf
                 <h1>Entrar</h1>
-                <!--
-                <div class="social-icons">
-                    <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
-                </div>
-                -->
-                </div>
                 <span>Entre com seu e-mail e senha</span>
-                <input type="email" placeholder="Email">
-                <input type="password" placeholder="Senha">
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Senha" required>
                 <a href="#">Esqueceu sua senha?</a>
-                <button>Entrar</button>
+                <button type="submit">Entrar</button>
             </form>
         </div>
+
+        <!-- TOGGLE -->
         <div class="toggle-container">
             <div class="toggle">
                 <div class="toggle-panel toggle-left">
@@ -71,7 +62,7 @@
         const loginBtn = document.getElementById('login');
 
         registerBtn.addEventListener('click', () => {
-        container.classList.add("active");
+            container.classList.add("active");
         });
 
         loginBtn.addEventListener('click', () => {

@@ -5,27 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relatar</title>
     <link href="{{url('assets/css/relatar.css')}}" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
 </head>
 <body class="flex flex-col min-h-screen">
 
   <!-- HEADER -->
   <header class="header">
       <div class="logo">
-          <img src="{{url('assets/img/logo.png')}}" alt="Mapa de SP">
+          <img src="{{url ('assets/img/logo.png')}}" alt="Mapa de SP">
           <span>ReparaSP</span>
       </div>
 
-      <nav class="nav-links">
-          <a href="{{ url('/web/index') }}">Home</a>
-          <a href="{{ url('/web/relatos') }}">Relatos</a>
-          <a href="{{ url('/web/relatar') }}" class="active">Relatar</a>
-          <a href="{{ url('/web/sobre') }}">Sobre</a>
-      </nav>
+        <nav class="nav-links">
+            <a href="http://localhost:8000/web/index">Home</a>
+            <a href="http://localhost:8000/web/relatos">Relatos</a>
+            <a href="http://localhost:8000/web/relatar" class="active">Relatar</a>
+            <a href="http://localhost:8000/web/sobre">Sobre</a>
+        </nav>
 
-      <div class="auth-buttons">
-          <a href="{{ url('/web/login') }}" class="btn white">Iniciar Sessão</a>
-      </div>
-  </header>
+
+        <div class="auth-buttons">
+    @guest
+        <a href="{{ route('login.page') }}" class="btn white">Iniciar Sessão</a>
+    @endguest
+
+    @auth
+        <div class="user-menu">
+            <img src="{{ url('assets/img/user-icon.png') }}" class="profile-icon" alt="Perfil">
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="btn white"><a href="{{ route('reports.my') }}">Meus Relatos</a></button>
+                <button type="submit" class="btn red">Sair</button>
+            </form>
+        </div>
+    @endauth
+</div>
+    </header>
 
   <!-- Conteúdo Principal -->
   <main class="main-content">

@@ -25,6 +25,7 @@ return new class extends Migration
         $table->string('status')->default('pendente'); // pendente, em andamento, resolvido
         $table->unsignedBigInteger('user_id')->nullable(); // login mais tarde
         $table->timestamps();
+        $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
     });
 }
 

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre</title>
     <link href="{{url('assets/css/sobre.css')}}" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
 </head>
 <body>
   <!-- HEADER -->
@@ -22,8 +23,21 @@
         </nav>
 
         <div class="auth-buttons">
-            <a href="http://localhost:8000/web/login" class="btn white">Iniciar Sessão</a>
+    @guest
+        <a href="{{ route('login.page') }}" class="btn white">Iniciar Sessão</a>
+    @endguest
+
+    @auth
+        <div class="user-menu">
+            <img src="{{ url('assets/img/user-icon.png') }}" class="profile-icon" alt="Perfil">
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="btn white"><a href="{{ route('reports.my') }}">Meus Relatos</a></button>
+                <button type="submit" class="btn red">Sair</button>
+            </form>
         </div>
+    @endauth
+</div>
     </header>
 
     <!-- Main Content -->

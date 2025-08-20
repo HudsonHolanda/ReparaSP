@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Report;
+use Illuminate\Support\Facades\Auth; // importa o Auth
+
 
 class ReportController extends Controller
 {
@@ -53,7 +55,7 @@ class ReportController extends Controller
             'referencia' => $request->referencia,
             'imagem' => $request->file('imagem')->store('imagens', 'public'),
             'status' => 'pendente',
-            'user_id' => null // mais tarde vira auth()->id()
+            'user_id' => Auth::id(),
         ]);
 
 
@@ -70,4 +72,14 @@ class ReportController extends Controller
         // Passa os relatos pra view
         return view('web\relatos', compact('reports'));
     }
+
+    public function meusRelatos()
+{
+    $reports = Report::where('user_id', Auth::id())
+                     ->latest()
+                     ->get();
+
+    return view('web\meus-relatos', compact('reports'));
+}
+
 }

@@ -25,9 +25,22 @@
             <a href="http://localhost:8000/web/sobre">Sobre</a>
         </nav>
 
-        <div class="auth-buttons">
-            <a href="http://localhost:8000/web/login" class="btn white">Iniciar Sessão</a>
+       <div class="auth-buttons">
+    @guest
+        <a href="{{ route('login.page') }}" class="btn white">Iniciar Sessão</a>
+    @endguest
+
+    @auth
+        <div class="user-menu">
+            <img src="{{ url('assets/img/user-icon.png') }}" class="profile-icon" alt="Perfil">
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="btn white"><a href="{{ route('reports.my') }}">Meus Relatos</a></button>
+                <button type="submit" class="btn red">Sair</button>
+            </form>
         </div>
+    @endauth
+</div>
     </header>
   <!-- Main Content -->
   <main class="flex-grow container mx-auto py-8 px-6">

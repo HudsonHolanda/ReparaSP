@@ -80,6 +80,44 @@ body {
     background: white;
     color: #343d4e;
     text-align: center;
+    width: 10rem;
+}
+
+.btn.red {
+    background: #e63946;
+    color: white;
+    text-align: center;
+    width: 10rem;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+}
+
+.profile-icon {
+    width: 35px;   /* tamanho do ícone */
+    height: 35px;
+    border-radius: 50%; /* deixa redondo */
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+.profile-icon:hover {
+    transform: scale(1.1); /* leve zoom ao passar o mouse */
+}
+
+.user-menu form {
+    margin: 0;
+}
+
+.user-menu .btn {
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
 }
 
 /* Main Content */
@@ -97,13 +135,13 @@ body {
   color: var(--blue);
 }
 
-.section p, 
+.section p,
 .section li {
   margin-bottom: 1rem;
   font-size: 1rem;
 }
 
-.section ul, 
+.section ul,
 .section ol {
   padding-left: 1.5rem;
 }
