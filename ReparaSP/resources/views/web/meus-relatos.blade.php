@@ -30,9 +30,9 @@
             @auth
                 <div class="user-menu">
                     <img src="{{ url('assets/img/user-icon.png') }}" class="profile-icon" alt="Perfil">
+                    <button class="btn white"><a href="{{ route('reports.my') }}" class="active">Meus Relatos</a></button>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button class="btn white"><a href="{{ route('reports.my') }}" class="active">Meus Relatos</a></button>
                         <button type="submit" class="btn red">Sair</button>
                     </form>
                 </div>
@@ -72,16 +72,24 @@
                 </div>
                 <div class="footer">
                     <a class="btn" href="#">Ver detalhes</a>
-                    <a class="btn yellow" style="background-color: #f59e0b;" href="#">Editar</a>
-                    <a class="btn red_" style="background-color: #e63946;" href="#">Excluir</a>
-                    <!--
-                    <form action="#" method="POST" style="display:inline">
+
+                    <!-- Botão Editar -->
+                    <a class="btn yellow" style="background-color: #f59e0b;"
+                    href="{{ route('reports.edit', $report->id) }}">
+                        Editar
+                    </a>
+
+                    <!-- Botão Excluir -->
+                    <form action="{{ route('reports.destroy', $report->id) }}" method="POST" style="display:inline">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn red_">Excluir</button>
+                        <button type="submit" class="btn red_" style="background-color: #e63946;"
+                                onclick="return confirm('Tem certeza que deseja excluir este relato?')">
+                            Excluir
+                        </button>
                     </form>
-                    -->
                 </div>
+
             </div>
         </article>
     @empty

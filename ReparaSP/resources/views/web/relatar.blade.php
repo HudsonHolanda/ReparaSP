@@ -32,9 +32,9 @@
     @auth
         <div class="user-menu">
             <img src="{{ url('assets/img/user-icon.png') }}" class="profile-icon" alt="Perfil">
+            <button class="btn white"><a href="{{ route('reports.my') }}">Meus Relatos</a></button>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button class="btn white"><a href="{{ route('reports.my') }}">Meus Relatos</a></button>
                 <button type="submit" class="btn red">Sair</button>
             </form>
         </div>
@@ -119,43 +119,6 @@
       </div>
   </footer>
 
-  <!-- SCRIPT CEP ViaCEP
-  <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const cepInput = document.getElementById('cep');
-    const form = document.querySelector('.relato-form');
-
-    let cepDataLoaded = false;
-
-    cepInput.addEventListener('blur', function() {
-        const cep = this.value.replace(/\D/g, '');
-        if(cep.length === 8){
-            fetch(`https://viacep.com.br/ws/${cep}/json/`)
-                .then(res => res.json())
-                .then(data => {
-                    if(!data.erro){
-                        document.getElementById('logradouro').value = data.logradouro;
-                        document.getElementById('complemento').value = data.complemento;
-                        document.getElementById('bairro').value = data.bairro;
-                        document.getElementById('localidade').value = data.localidade;
-                        cepDataLoaded = true; // dados carregados
-                    } else {
-                        alert('CEP não encontrado.');
-                        cepDataLoaded = false;
-                    }
-                });
-        }
-    });
-
-    form.addEventListener('submit', function(e){
-        if(!cepDataLoaded){
-            e.preventDefault();
-            alert('Aguarde o carregamento do endereço pelo CEP antes de enviar.');
-        }
-    });
-});
-
-  </script>-->
 
 </body>
 </html>

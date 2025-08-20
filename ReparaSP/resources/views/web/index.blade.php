@@ -33,9 +33,9 @@
     @auth
         <div class="user-menu">
             <img src="{{ url('assets/img/user-icon.png') }}" class="profile-icon" alt="Perfil">
+            <button class="btn white"><a href="{{ route('reports.my') }}">Meus Relatos</a></button>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button class="btn white"><a href="{{ route('reports.my') }}">Meus Relatos</a></button>
                 <button type="submit" class="btn red">Sair</button>
             </form>
         </div>

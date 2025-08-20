@@ -26,7 +26,15 @@ Route::get('web/relatos', [ReportController::class, 'index'])->name('reports.ind
 Route::get('web/meus-relatos', [ReportController::class, 'meusRelatos'])
     ->middleware('auth')
     ->name('reports.my');
-
+Route::get('web/meus-relatos/{id}/edit', [ReportController::class, 'edit'])
+    ->middleware('auth')
+    ->name('reports.edit');
+Route::put('web/meus-relatos/{id}', [ReportController::class, 'update'])
+    ->middleware('auth')
+    ->name('reports.update');
+Route::delete('web/meus-relatos/{id}', [ReportController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('reports.destroy');
 
 //Autenticação do usuário
 Route::post('/register', [AuthController::class, 'register'])->name('register');
