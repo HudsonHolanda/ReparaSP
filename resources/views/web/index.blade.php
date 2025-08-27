@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="pt-BR">
  <head>
   <meta charset="utf-8"/>
@@ -7,7 +8,7 @@
   </title>
   <script src="https://cdn.tailwindcss.com">
   </script>
-  <link href="{{asset('assets/css/index.css')}}" rel="stylesheet"/>
+  <link href="http://reparasp.up.railway.app/assets/css/index.css" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
  </head>
  <body class="flex flex-col min-h-screen">
