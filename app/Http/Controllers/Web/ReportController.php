@@ -14,7 +14,7 @@ class ReportController extends Controller
     // Exibe o formulário de criar relato
     public function relatar()
     {
-        return view('web\relatar');
+        return view('web/relatar');
     }
 
     // Salva relato no banco
@@ -71,7 +71,7 @@ class ReportController extends Controller
     $reports = Report::latest()->get();
 
         // Passa os relatos pra view
-        return view('web\relatos', compact('reports'));
+        return view('web/relatos', compact('reports'));
     }
 
     public function meusRelatos()
@@ -80,14 +80,14 @@ class ReportController extends Controller
                      ->latest()
                      ->get();
 
-    return view('web\meus-relatos', compact('reports'));
+    return view('web/meus-relatos', compact('reports'));
 }
 
 // Exibe o formulário de edição
     public function edit($id)
     {
         $report = Report::where('id', $id)->where('user_id', Auth::id())->firstOrFail();
-        return view('web\edit-relato', compact('report'));
+        return view('web/edit-relato', compact('report'));
     }
 
     // Atualiza relato no banco

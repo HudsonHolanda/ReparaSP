@@ -13,7 +13,7 @@ class AuthController extends Controller
     // Exibe a página de login/cadastro
     public function loginPage()
     {
-        return view('web\login');
+        return view('web/login');
     }
 
     // Cadastro de usuário

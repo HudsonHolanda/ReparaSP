@@ -14,6 +14,6 @@ class ViewController extends Controller
 
     public function sobre()
     {
-        return view('web\sobre');
+        return view('web/sobre');
     }
 }

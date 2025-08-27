@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relatar</title>
-    <link href="{{url('assets/css/relatar.css')}}" rel="stylesheet"/>
+    <link href="https://reparasp.up.railway.app/assets/css/relatar.css" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
 </head>
 <body class="flex flex-col min-h-screen">
@@ -17,10 +17,10 @@
       </div>
 
         <nav class="nav-links">
-            <a href="http://localhost:8000/web/index">Home</a>
-            <a href="http://localhost:8000/web/relatos">Relatos</a>
-            <a href="http://localhost:8000/web/relatar" class="active">Relatar</a>
-            <a href="http://localhost:8000/web/sobre">Sobre</a>
+            <a href="https://reparasp.up.railway.app/web/index">Home</a>
+            <a href="https://reparasp.up.railway.app/web/relatos">Relatos</a>
+            <a href="https://reparasp.up.railway.app/web/relatar" class="active">Relatar</a>
+            <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
         </nav>
 
 
