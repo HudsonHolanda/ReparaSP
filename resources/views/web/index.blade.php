@@ -60,7 +60,7 @@
 
 
 
-            <button style="box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);" class="bg-[#FF9B54] text-white font-semibold text-sm rounded-full px-10 py-4 w-max shadow-lg hover:brightness-90 transition self-center md:self-start mb-14" onclick="window.location.href='http://localhost:8000/web/relatar'">
+            <button style="box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);" class="bg-[#FF9B54] text-white font-semibold text-sm rounded-full px-10 py-4 w-max shadow-lg hover:brightness-90 transition self-center md:self-start mb-14" onclick="window.location.href='https://reparasp.up.railway.app/web/relatar'">
                 Comece a Relatar
                </button>
 
