@@ -108,11 +108,11 @@
       </div>
 
       <nav class="nav-links">
-          <a href="{{ url('/web/index') }}">Home</a>
-          <a href="{{ url('/web/relatos') }}">Relatos</a>
-          <a href="{{ url('/web/relatar') }}" class="active">Relatar</a>
-          <a href="{{ url('/web/sobre') }}">Sobre</a>
-      </nav>
+            <a href="https://reparasp.up.railway.app/web/index">Home</a>
+            <a href="https://reparasp.up.railway.app/web/relatos">Relatos</a>
+            <a href="https://reparasp.up.railway.app/web/relatar" class="active">Relatar</a>
+            <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
+        </nav>
 
       <div class="footer-copy">
           Copyright © Etec Carapicuíba

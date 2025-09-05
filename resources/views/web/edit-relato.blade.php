@@ -101,12 +101,12 @@
           <span class="footer-phone">+55 11 4002 8922</span>
       </div>
 
-      <nav class="footer-links">
-          <a href="{{ url('/web/index') }}">Home</a>
-          <a href="{{ url('/web/relatos') }}">Relatos</a>
-          <a href="{{ url('/web/relatar') }}">Relatar</a>
-          <a href="{{ url('/web/sobre') }}">Sobre</a>
-      </nav>
+      <nav class="nav-links">
+            <a href="https://reparasp.up.railway.app/web/index">Home</a>
+            <a href="https://reparasp.up.railway.app/web/relatos">Relatos</a>
+            <a href="https://reparasp.up.railway.app/web/relatar">Relatar</a>
+            <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
+        </nav>
 
       <div class="footer-copy">
           Copyright © Etec Carapicuíba

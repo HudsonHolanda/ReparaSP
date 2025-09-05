@@ -107,10 +107,10 @@
         </div>
 
         <nav class="nav-links">
-            <a href="http://localhost:8000/web/index">Home</a>
-            <a href="http://localhost:8000/web/relatos" class="active">Relatos</a>
-            <a href="http://localhost:8000/web/relatar">Relatar</a>
-            <a href="http://localhost:8000/web/sobre">Sobre</a>
+            <a href="https://reparasp.up.railway.app/web/index">Home</a>
+            <a href="https://reparasp.up.railway.app/web/relatos" class="active">Relatos</a>
+            <a href="https://reparasp.up.railway.app/web/relatar">Relatar</a>
+            <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
         </nav>
 
         <div class="footer-copy">
