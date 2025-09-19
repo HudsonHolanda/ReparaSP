@@ -6,7 +6,7 @@ use App\Http\Controllers\Web\ReportController;
 use App\Http\Controllers\Web\AuthController;
 
 // Páginas estáticas
-Route::get('web/index', [ViewController::class, 'index']);
+Route::get('/', [ViewController::class, 'index']);
 Route::get('web/sobre', [ViewController::class, 'sobre']);
 Route::get('/login', [AuthController::class, 'loginPage'])->name('login.page');
 

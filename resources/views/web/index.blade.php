@@ -20,7 +20,7 @@
         </div>
 
         <nav class="nav-links">
-            <a href="https://reparasp.up.railway.app/web/index" class="active">Home</a>
+            <a href="https://reparasp.up.railway.app/" class="active">Home</a>
             <a href="https://reparasp.up.railway.app/web/relatos">Relatos</a>
             <a href="https://reparasp.up.railway.app/web/relatar">Relatar</a>
             <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
@@ -202,7 +202,7 @@
         </div>
 
         <nav class="nav-links">
-            <a href="https://reparasp.up.railway.app/web/index" class="active">Home</a>
+            <a href="https://reparasp.up.railway.app/" class="active">Home</a>
             <a href="https://reparasp.up.railway.app/web/relatos">Relatos</a>
             <a href="https://reparasp.up.railway.app/web/relatar">Relatar</a>
             <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
