@@ -9,6 +9,7 @@ use App\Http\Controllers\Web\AuthController;
 Route::get('/', [ViewController::class, 'index']);
 Route::get('web/sobre', [ViewController::class, 'sobre']);
 Route::get('/login', [AuthController::class, 'loginPage'])->name('login.page');
+Route::get('/dashboard', [ViewController::class, 'dashboard']);
 
 
 // Relatos (apenas para usuários logados)

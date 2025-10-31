@@ -16,4 +16,9 @@ class ViewController extends Controller
     {
         return view('web/sobre');
     }
+
+    public function dashboard()
+    {
+        return view('web/dashboard')
+    }
 }
