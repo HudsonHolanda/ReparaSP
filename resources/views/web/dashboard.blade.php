@@ -18,28 +18,28 @@
             <div class="stat-card pendente">
                 <h3>Pendentes</h3>
                 <div class="stat-value" id="stat-pendente">
-                    <!-- PHP: <?php echo $totalPendentes; ?> -->
+                    <!-- PHP: ?php echo $totalPendentes; ?> -->
                     23
                 </div>
             </div>
             <div class="stat-card em-andamento">
                 <h3>Em Andamento</h3>
                 <div class="stat-value" id="stat-andamento">
-                    <!-- PHP: <?php echo $totalAndamento; ?> -->
+                    <!-- PHP: ?php echo $totalAndamento; ?> -->
                     15
                 </div>
             </div>
             <div class="stat-card concluido">
                 <h3>Concluídos (mês)</h3>
                 <div class="stat-value" id="stat-concluido">
-                    <!-- PHP: <?php echo $totalConcluidos; ?> -->
+                    <!-- PHP: ?php echo $totalConcluidos; ?> -->
                     87
                 </div>
             </div>
             <div class="stat-card urgente">
                 <h3>Urgentes</h3>
                 <div class="stat-value" id="stat-urgente">
-                    <!-- PHP: <?php echo $totalUrgentes; ?> -->
+                    <!-- PHP: ?php echo $totalUrgentes; ?> -->
                     5
                 </div>
             </div>
@@ -56,22 +56,22 @@
                 </div>
                 <div id="lista-relatos">
                     <!-- PHP LOOP AQUI:
-                    <?php foreach($relatos as $relato): ?>
-                        <div class="relato-item <?php echo $relato['status']; ?>">
+                    ?php foreach($relatos as $relato): ?>
+                        <div class="relato-item ?php echo $relato['status']; ?>">
                             <div class="relato-header">
-                                <span class="relato-id"><?php echo $relato['id']; ?></span>
-                                <span class="status-badge <?php echo $relato['status']; ?>">
-                                    <?php echo ucfirst($relato['status']); ?>
+                                <span class="relato-id">?php echo $relato['id']; ?></span>
+                                <span class="status-badge ?php echo $relato['status']; ?>">
+                                    ?php echo ucfirst($relato['status']); ?>
                                 </span>
                             </div>
-                            <div class="relato-desc"><?php echo $relato['descricao']; ?></div>
+                            <div class="relato-desc">?php echo $relato['descricao']; ?></div>
                             <div class="relato-meta">
-                                <span> <?php echo $relato['local']; ?></span>
-                                <span> <?php echo date('d/m/Y', strtotime($relato['data'])); ?></span>
-                                <span> <?php echo $relato['categoria']; ?></span>
+                                <span> ?php echo $relato['local']; ?></span>
+                                <span> ?php echo date('d/m/Y', strtotime($relato['data'])); ?></span>
+                                <span> ?php echo $relato['categoria']; ?></span>
                             </div>
                         </div>
-                    <?php endforeach; ?>
+                    ?php endforeach; ?>
                     -->
                 </div>
             </div>
@@ -81,15 +81,15 @@
                     <h2>Prioridade Alta</h2>
                     <ul class="prioridade-lista" id="lista-prioridades">
                         <!-- PHP LOOP AQUI:
-                        <?php foreach($relatosUrgentes as $urgente): ?>
+                        ?php foreach($relatosUrgentes as $urgente): ?>
                             <li class="prioridade-item">
                                 <div class="info">
-                                    <div class="titulo"><?php echo $urgente['descricao']; ?></div>
-                                    <div class="local"><?php echo $urgente['local']; ?></div>
+                                    <div class="titulo">?php echo $urgente['descricao']; ?></div>
+                                    <div class="local">?php echo $urgente['local']; ?></div>
                                 </div>
                                 <span class="urgencia-badge">URGENTE</span>
                             </li>
-                        <?php endforeach; ?>
+                        ?php endforeach; ?>
                         -->
                     </ul>
                 </div>
@@ -106,7 +106,7 @@
 
     <script>
         // DADOS DE EXEMPLO - Substituir por dados do PHP/banco
-        // No PHP, você pode fazer: const relatos = <?php echo json_encode($relatosDoBanco); ?>;
+        // No PHP, você pode fazer: const relatos = ?php echo json_encode($relatosDoBanco); ?>;
         
         const relatos = [
             { id: 'INF-2024-001', desc: 'Vazamento de água no prédio A', status: 'em-andamento', local: 'Prédio A - 2º andar', data: '28/10/2024', categoria: 'Hidráulica', urgente: true },
@@ -119,7 +119,7 @@
             { id: 'INF-2024-008', desc: 'Vidro trincado na janela', status: 'pendente', local: 'Sala 101', data: '30/10/2024', categoria: 'Estrutura', urgente: true }
         ];
 
-        // PHP: const categorias = <?php echo json_encode($categoriasDoBanco); ?>;
+        // PHP: const categorias = ?php echo json_encode($categoriasDoBanco); ?>;
         const categorias = {
             'Hidráulica': 12,
             'Elétrica': 18,
@@ -205,8 +205,8 @@
         
         Para usar com banco de dados, substitua os arrays JavaScript por:
         
-        const relatos = <?php echo json_encode($relatosDoBanco); ?>;
-        const categorias = <?php echo json_encode($categoriasDoBanco); ?>;
+        const relatos = ?php echo json_encode($relatosDoBanco); ?>;
+        const categorias = ?php echo json_encode($categoriasDoBanco); ?>;
         
         Exemplo de query SQL:
         

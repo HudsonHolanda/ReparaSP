@@ -44,7 +44,7 @@
 </div>
     </header>
   <!-- Main Content -->
-  <main class="flex-grow container mx-auto py-8 px-6">
+  <main class="grow container mx-auto py-8 px-6">
     <section>
         <div class="grid md:grid-cols-2 gap-8 mb-14">
             <div>

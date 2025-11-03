@@ -40,6 +40,11 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        'agent' => [
+        'driver' => 'session',
+        'provider' => 'agents',
+        ],
     ],
 
     /*
@@ -69,6 +74,11 @@ return [
         //     'driver' => 'database',
         //     'table' => 'users',
         // ],
+
+        'agents' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\Agent::class,
+        ],
     ],
 
     /*

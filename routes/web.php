@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\ViewController;
 use App\Http\Controllers\Web\ReportController;
 use App\Http\Controllers\Web\AuthController;
+use App\Http\Controllers\Web\AgentAuthController;
+use App\Http\Controllers\Web\DashboardController;
 
 // Páginas estáticas
 Route::get('/', [ViewController::class, 'index']);
@@ -41,5 +43,15 @@ Route::delete('web/meus-relatos/{id}', [ReportController::class, 'destroy'])
 Route::post('/register', [AuthController::class, 'register'])->name('register');
 Route::post('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Login dos agentes
+Route::get('/agente', [AgentAuthController::class, 'page'])->name('agent.page');
+Route::post('/agente', [AgentAuthController::class, 'registerOrLogin'])->name('agent.auth');
+Route::post('/agente/logout', [AgentAuthController::class, 'logout'])->name('agent.logout');
+
+// Dashboard protegido
+Route::middleware('auth:agent')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+});
 
 
