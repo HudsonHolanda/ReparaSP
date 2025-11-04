@@ -11,15 +11,14 @@ use App\Http\Controllers\Web\DashboardController;
 Route::get('/', [ViewController::class, 'index']);
 Route::get('web/sobre', [ViewController::class, 'sobre']);
 Route::get('/login', [AuthController::class, 'loginPage'])->name('login.page');
-Route::get('/dashboard', [ViewController::class, 'dashboard']);
 
 
 // Relatos (apenas para usuários logados)
 Route::get('web/relatar', [ReportController::class, 'relatar'])
-    ->middleware('auth')
+    ->middleware('auth:web')
     ->name('reports.create');
 Route::post('web/relatar', [ReportController::class, 'store'])
-    ->middleware('auth')
+    ->middleware('auth:web')
     ->name('reports.store');
 
 // Listagem de relatos (pode ser pública)

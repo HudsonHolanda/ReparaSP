@@ -4,42 +4,77 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relatos</title>
-    <link href="https://reparasp.up.railway.app/assets/css/relatos.css" rel="stylesheet"/>
+    <link href="{{ asset('assets/css/relatos.css') }}" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
 </head>
 <body>
   <!-- HEADER -->
   <header class="header">
-      <div class="logo">
-          <img src="{{url ('assets/img/logo.png')}}" alt="Mapa de SP">
-          <span>ReparaSP</span>
-      </div>
+    <div class="logo">
+        <img src="{{ url('assets/img/logo.png') }}" alt="Mapa de SP">
+        <span>ReparaSP</span>
+    </div>
 
-        <nav class="nav-links">
-            <a href="https://reparasp.up.railway.app/">Home</a>
-            <a href="https://reparasp.up.railway.app/web/relatos" class="active">Relatos</a>
-            <a href="https://reparasp.up.railway.app/web/relatar">Relatar</a>
-            <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
-        </nav>
+    <!-- Botão hambúrguer -->
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
 
-
-        <div class="auth-buttons">
-    @guest
-        <a href="{{ route('login.page') }}" class="btn white">Iniciar Sessão</a>
-    @endguest
-
-    @auth
-        <div class="user-menu">
-            <img src="{{ url('assets/img/user-icon.png') }}" class="profile-icon" alt="Perfil">
-            <button class="btn white"><a href="{{ route('reports.my') }}">Meus Relatos</a></button>
+    <!-- Menu -->
+    <nav class="nav-links" id="nav-menu">
+        <a href="https://reparasp.up.railway.app/">Home</a>
+        <a href="https://reparasp.up.railway.app/web/relatos" class="active">Relatos</a>
+        @if(!auth('agent')->check())
+          <a href="https://reparasp.up.railway.app/web/relatar">Relatar</a>
+        @endif
+        <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
+        @auth('agent')
+            <a href="{{ route('dashboard') }}">Dashboard</a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="btn red">Sair</button>
+                <button type="submit" class="btn--red">Sair</button>
             </form>
+        @endauth
+
+        {{-- Dropdown Mobile --}}
+        @guest
+        <div class="dropdown">
+          <button class="dropdown-toggle mobile-only">Iniciar Sessão ▾</button>
+          <div class="btn white dropdown-menu">
+            <a href="{{ route('login.page') }}">Cidadão</a>
+            <a href="{{ route('agent.page') }}">Agente Político</a>
+          </div>
         </div>
-    @endauth
-</div>
-    </header>
+        @endguest
+
+    </nav>
+
+    <!-- Botões / dropdown fora do nav -->
+    <div class="auth-buttons desktop-only">
+        @guest
+            <div class="dropdown">
+              <button class="dropdown-toggle">Iniciar Sessão ▾</button>
+              <div class="btn white dropdown-menu">
+                <a href="{{ route('login.page') }}">Cidadão</a>
+                <a href="{{ route('agent.page') }}">Agente Político</a>
+              </div>
+            </div>
+        @endguest
+
+        @auth('web')
+            <div class="user-menu">
+                <img src="{{ url('assets/img/user-icon.png') }}" class="profile-icon" alt="Perfil">
+                <a href="{{ route('reports.my') }}" class="btn white">Meus Relatos</a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn red">Sair</button>
+                </form>
+            </div>
+        @endauth
+    </div>
+</header>
 
     <!-- Main Content -->
     <section class="relatos" aria-labelledby="titulo-relatos">
@@ -95,6 +130,38 @@
   </div>
 
 </section>
+
+    <script>
+        // Toggle do menu hambúrguer
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Garante que todos os dropdowns (mobile e desktop) funcionem
+          document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+              toggle.addEventListener('click', (e) => {
+                  e.stopPropagation(); // Evita conflito com outros cliques
+                  const dropdown = toggle.parentElement;
+
+                  // Fecha outros dropdowns abertos
+                  document.querySelectorAll('.dropdown').forEach(d => {
+                      if (d !== dropdown) d.classList.remove('active');
+                  });
+
+                  // Alterna o menu atual
+                  dropdown.classList.toggle('active');
+              });
+          });
+
+          // Fecha o menu ao clicar fora (opcional, melhora UX)
+          document.addEventListener('click', () => {
+              document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+          });
+    </script>
 
 
     <!-- FOOTER -->

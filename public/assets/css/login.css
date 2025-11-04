@@ -58,11 +58,14 @@ body{
     text-transform: uppercase;
     margin-top: 10px;
     cursor: pointer;
+    transition: all 0.3s ease;
 }
 
 .container button.hidden{
     background-color: transparent;
     border-color: #fff;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .container form{

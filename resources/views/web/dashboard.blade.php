@@ -8,10 +8,76 @@
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>Dashboard de Infraestrutura</h1>
-            <p class="subtitle">Gestão de Relatos e Manutenções</p>
-        </header>
+        <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <img src="{{ url('assets/img/logo.png') }}" alt="Mapa de SP">
+            <span>ReparaSP</span>
+        </div>
+
+        <!-- Botão hambúrguer -->
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Menu -->
+        <nav class="nav-links" id="nav-menu">
+            <a href="https://reparasp.up.railway.app/">Home</a>
+            <a href="https://reparasp.up.railway.app/web/relatos">Relatos</a>
+            @if(!auth('agent')->check())
+            <a href="https://reparasp.up.railway.app/web/relatar">Relatar</a>
+            @endif
+            <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
+            @auth('agent')
+                <a href="{{ route('dashboard') }}" class="active">Dashboard</a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn--red">Sair</button>
+                </form>
+            @endauth
+
+            {{-- Dropdown Mobile --}}
+            @guest
+            <div class="dropdown">
+            <button class="dropdown-toggle mobile-only">Iniciar Sessão ▾</button>
+            <div class="btn white dropdown-menu">
+                <a href="{{ route('login.page') }}">Cidadão</a>
+                <a href="{{ route('agent.page') }}">Agente Político</a>
+            </div>
+            </div>
+            @endguest
+
+        </nav>
+
+        <!-- Botões / dropdown fora do nav -->
+        <div class="auth-buttons desktop-only">
+            @guest
+                <div class="dropdown">
+                <button class="dropdown-toggle">Iniciar Sessão ▾</button>
+                <div class="btn white dropdown-menu">
+                    <a href="{{ route('login.page') }}">Cidadão</a>
+                    <a href="{{ route('agent.page') }}">Agente Político</a>
+                </div>
+                </div>
+            @endguest
+
+            @auth('web')
+                <div class="user-menu">
+                    <img src="{{ url('assets/img/user-icon.png') }}" class="profile-icon" alt="Perfil">
+                    <a href="{{ route('reports.my') }}" class="btn white">Meus Relatos</a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn red">Sair</button>
+                    </form>
+                </div>
+            @endauth
+        </div>
+    </header>
+        <br>
+        <h1>Dashboard de Infraestrutura</h1>
+        <p class="subtitle">Gestão de Relatos e Manutenções</p>
 
 
         <div class="stats-grid">
@@ -105,6 +171,37 @@
     </div>
 
     <script>
+          // Toggle do menu hambúrguer
+          const hamburger = document.getElementById('hamburger');
+          const navMenu = document.getElementById('nav-menu');
+
+          hamburger.addEventListener('click', () => {
+              hamburger.classList.toggle('active');
+              navMenu.classList.toggle('active');
+          });
+
+          // Garante que todos os dropdowns (mobile e desktop) funcionem
+          document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+              toggle.addEventListener('click', (e) => {
+                  e.stopPropagation(); // Evita conflito com outros cliques
+                  const dropdown = toggle.parentElement;
+
+                  // Fecha outros dropdowns abertos
+                  document.querySelectorAll('.dropdown').forEach(d => {
+                      if (d !== dropdown) d.classList.remove('active');
+                  });
+
+                  // Alterna o menu atual
+                  dropdown.classList.toggle('active');
+              });
+          });
+
+          // Fecha o menu ao clicar fora (opcional, melhora UX)
+          document.addEventListener('click', () => {
+              document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+          });
+
+
         // DADOS DE EXEMPLO - Substituir por dados do PHP/banco
         // No PHP, você pode fazer: const relatos = ?php echo json_encode($relatosDoBanco); ?>;
         
@@ -229,5 +326,26 @@
         $categorias = array_column($resultCat, 'total', 'categoria');
         */
     </script>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-left">
+            <img src="{{url ('assets/img/logo.png')}}" alt="Mapa de SP">
+            <span class="footer-title">ReparaSP</span>
+            <span class="footer-email">suporte01@gmail.com</span>
+            <span class="footer-phone">+55 11 4002 8922</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="https://reparasp.up.railway.app/" class="active">Home</a>
+            <a href="https://reparasp.up.railway.app/web/relatos">Relatos</a>
+            <a href="https://reparasp.up.railway.app/web/relatar">Relatar</a>
+            <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
+        </nav>
+
+        <div class="footer-copy">
+            Copyright © Equipe ReparaSP, todos os direitos reservados
+        </div>
+    </footer>
 </body>
 </html>
