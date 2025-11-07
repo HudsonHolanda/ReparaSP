@@ -8,8 +8,8 @@ use App\Http\Controllers\Web\AgentAuthController;
 use App\Http\Controllers\Web\DashboardController;
 
 // Páginas estáticas
-Route::get('/', [ViewController::class, 'index']);
-Route::get('web/sobre', [ViewController::class, 'sobre']);
+Route::get('/', [ViewController::class, 'index'])->name('index');
+Route::get('web/sobre', [ViewController::class, 'sobre'])->name('sobre');
 Route::get('/login', [AuthController::class, 'loginPage'])->name('login.page');
 
 

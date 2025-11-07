@@ -133,6 +133,7 @@ body {
     background: white;
     border-radius: 3px;
     transition: all 0.3s ease;
+    z-index: 10000;
 }
 
 /* Animação X */
@@ -161,7 +162,7 @@ body {
     position: relative;
     display: inline-block;
     margin-left: auto;
-    z-index: 10000;
+    z-index: 1000;
 }
 
 .dropdown-toggle {
@@ -183,7 +184,7 @@ body {
     background-color: #fff;
     border-radius: 10px;
     box-shadow: 0 5px 10px rgba(0,0,0,0.15);
-    z-index: 9999;
+    z-index: 10000;
     min-width: 10px;
 }
 
@@ -231,13 +232,14 @@ body {
       justify-content: space-between;
       gap: 16px;
       margin-bottom: 20px;
+      background-color: transparent;
     }
     .relatos h2#titulo-relatos {
       margin: 0;
       font-size: clamp(24px, 4vw, 40px);
       letter-spacing: -0.02em;
       font-weight: 800;
-      color: #ccc;
+      color: #343d4e;
     }
     .relatos .sub { color: var(--muted); font-size: 0.95rem; }
 
@@ -246,7 +248,7 @@ body {
     .relatos .chip {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 8px 12px; border: 1px solid var(--card-border); border-radius: 999px;
-      background: #fff; cursor: pointer; font-size: .9rem; color: var(--muted);
+      background: var(--card-border); cursor: pointer; font-size: .9rem; color: var(--muted);
       transition: border-color .2s, box-shadow .2s;
     }
     .relatos .chip:focus-visible, .relatos .chip:hover { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,.1); color: var(--text); }
@@ -389,7 +391,7 @@ body {
         gap: 1.2rem;
         padding: 1.5rem 0;
         display: none;
-        z-index: 1000;
+        z-index: 10000;
     }
     
     .nav-links.active {
@@ -435,4 +437,6 @@ body {
         display: block;
         padding: 1rem;
     }
+
+    
 }

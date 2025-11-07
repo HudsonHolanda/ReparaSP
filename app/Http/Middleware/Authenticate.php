@@ -9,8 +9,16 @@ class Authenticate extends Middleware
     protected function redirectTo($request): ?string
     {
         if (! $request->expectsJson()) {
-            return route('login.page'); // redireciona para GET /login
+
+            // Detecta se a rota pertence ao grupo "agent"
+            if ($request->is('dashboard*') || $request->routeIs('agent.*')) {
+                return route('agent.page'); // Página de login dos agentes
+            }
+
+            // Caso contrário, redireciona pro login normal de cidadão
+            return route('login.page');
         }
+
         return null;
     }
 }

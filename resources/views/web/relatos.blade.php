@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relatos</title>
-    <link href="https://reparasp.up.railway.app/assets/css/relatos.css" rel="stylesheet"/>
+    <link href="{{ asset('assets/css/relatos.css') }}" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
 </head>
 <body>
@@ -24,22 +24,15 @@
 
     <!-- Menu -->
     <nav class="nav-links" id="nav-menu">
-        <a href="https://reparasp.up.railway.app/">Home</a>
-        <a href="https://reparasp.up.railway.app/web/relatos" class="active">Relatos</a>
+        <a href="{{ route('index') }}">Home</a>
+        <a href="{{ route('reports.index') }}" class="active">Relatos</a>
         @if(!auth('agent')->check())
-          <a href="https://reparasp.up.railway.app/web/relatar">Relatar</a>
+          <a href="{{ route('reports.create') }}">Relatar</a>
         @endif
-        <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
-        @auth('agent')
-            <a href="{{ route('dashboard') }}">Dashboard</a>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="btn--red">Sair</button>
-            </form>
-        @endauth
+        <a href="{{ route('sobre') }}">Sobre</a>
 
         {{-- Dropdown Mobile --}}
-        @guest
+        @if(!auth('web')->check() && !auth('agent')->check())
         <div class="dropdown">
           <button class="dropdown-toggle mobile-only">Iniciar Sessão ▾</button>
           <div class="btn white dropdown-menu">
@@ -47,13 +40,13 @@
             <a href="{{ route('agent.page') }}">Agente Político</a>
           </div>
         </div>
-        @endguest
+        @endif
 
     </nav>
 
     <!-- Botões / dropdown fora do nav -->
     <div class="auth-buttons desktop-only">
-        @guest
+        @if(!auth('web')->check() && !auth('agent')->check())
             <div class="dropdown">
               <button class="dropdown-toggle">Iniciar Sessão ▾</button>
               <div class="btn white dropdown-menu">
@@ -61,13 +54,22 @@
                 <a href="{{ route('agent.page') }}">Agente Político</a>
               </div>
             </div>
-        @endguest
+        @endif
 
         @auth('web')
             <div class="user-menu">
-                <img src="{{ url('assets/img/user-icon.png') }}" class="profile-icon" alt="Perfil">
                 <a href="{{ route('reports.my') }}" class="btn white">Meus Relatos</a>
                 <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn red">Sair</button>
+                </form>
+            </div>
+        @endauth
+
+        @auth('agent')
+            <div class="user-menu">
+                <a href="{{ route('dashboard') }}" class="btn white active">Dashboard</a>
+                <form method="POST" action="{{ route('agent.logout') }}">
                     @csrf
                     <button type="submit" class="btn red">Sair</button>
                 </form>
