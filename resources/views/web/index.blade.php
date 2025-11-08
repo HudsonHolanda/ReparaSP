@@ -8,7 +8,7 @@
   </title>
   <script src="https://cdn.tailwindcss.com">
   </script>
-  <link href="https://reparasp.up.railway.app/assets/css/index.css" rel="stylesheet"/>
+  <link href="{{ asset('assets/css/index.css') }}" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
  </head>
  <body class="flex flex-col min-h-screen">
@@ -83,151 +83,137 @@
 </header>
 
   <!-- Main Content -->
-  <main class="grow container mx-auto py-8 px-6">
-    <section>
-        <div class="grid md:grid-cols-2 gap-8 mb-14">
-            <div>
-             <h1 class="text-3xl font-bold mb-12">
-                Relatos de infraestrutura para um futuro melhor!
-             </h1>
-
-             <p class="mb-10">
-                Juntos podemos melhorar a infraestrutura das cidades. Relate os problemas que você encontra no dia a dia, como buracos nas ruas, iluminação precária, calçadas danificadas ou sinalização ausente,
-                e ajude a transformar esses relatos em ações concretas que beneficiem toda a comunidade. <br> <br> Ao compartilhar essas informações, você contribui para tornar sua cidade mais segura, funcional e acessível
-                para todos. Acreditamos que cada voz tem poder e que, unindo tecnologia e participação cidadã, é possível gerar mudanças reais nos espaços urbanos.
-             </p>
-
-
-
-            <button style="box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);" class="bg-[#FF9B54] text-white font-semibold text-sm rounded-full px-10 py-4 w-max shadow-lg hover:brightness-90 transition self-center md:self-start mb-14" onclick="window.location.href='https://reparasp.up.railway.app/web/relatar'">
-                Comece a Relatar
-               </button>
-
-
-
+  <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>ReparaSP</h1>
+                <p>Ajude a melhorar São Paulo! Reporte problemas de infraestrutura urbana de forma rápida, fácil e inteligente. Juntos, construímos uma cidade melhor.</p>
+                <a href="{{ route('reports.create') }}" class="cta-button">Começar Agora</a>
             </div>
-            <div class="max-w-lg w-full rounded-lg overflow-hidden shadow-lg">
-                <img alt="Imagem de infraestrutura urbana com prédios antigos e água refletida em primeiro plano" class="w-full h-auto rounded-lg object-cover" height="350"
-                src="https://storage.googleapis.com/a1aa/image/f60cc91e-d7f7-4795-6d65-e32cc5ac0be0.jpg" width="600"/>
+        </section>
 
+        <!-- Logos Section -->
+        <section class="logos">
+            <div class="logos-grid">
+                <div class="logo-item">
+                    <a href="https://github.com">
+                        <img src="https://github.githubassets.com/assets/GitHub-Mark-ea2971cee799.png" alt="Logo 1">
+                    </a>
+                </div>
+                <div class="logo-item">
+                    <a href="https://instagram.com">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/120px-Instagram_logo_2016.svg.png" alt="Logo 2"  style="max-width: 50%; max-height: 50%;">
+                    </a>
+                </div>
+                <div class="logo-item">
+                    <a href="https://eteccarapicuiba.cps.sp.gov.br/">
+                        <img src="{{ url("assets/img/Logo-Etec.png") }}" alt="Logo 3"  style="max-width: 150%; max-height: 100%;">
+                    </a>
+                </div>
+                <div class="logo-item">
+                    <a href="https://www.cps.sp.gov.br/">
+                        <img src="{{ url("assets/img/Logo_CPS.png") }}" alt="Logo 4"  style="max-width: 110%; max-height: 80%;">
+                    </a>
+                </div>
             </div>
+        </section>
+
+        <!-- Tutorial Section -->
+        <section class="tutorial" id="tutorial">
+            <div class="tutorial-container">
+                <h2>Como Funciona?</h2>
+                <p class="tutorial-subtitle">Siga esses passos simples para reportar problemas em sua cidade</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Identifique o Problema</h3>
+                        <div class="step-image">
+                            <img src="https://s2-g1.glbimg.com/pG0doBRpzGLuYOpZuS1Q6ExEAmY=/0x0:1700x1065/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2018/U/g/UbZ9sdSCaMMbIDUaTa9g/homem-no-buraco1.jpg" alt="Imagem de Tutorial 1">
+                        </div>
+                        <p>Encontrou um buraco na rua, iluminação quebrada, lixo acumulado ou outro problema? Tire uma foto clara do local.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Acesse a Plataforma</h3>
+                        <div class="step-image">
+                            <img src="https://thumbs.dreamstime.com/b/pessoa-acessando-p%C3%A1gina-fgts-salvador-bahia-brasil-de-dezembro-com-telefone-celular-tentando-acessar-na-caixa-econ%C3%B4mica-site-204317240.jpg" alt="Imagem de Tutorial 2">
+                        </div>
+                        <p>Entre na plataforma ReparaSP e faça seu login/cadastro. O processo é simples e intuitivo.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Crie seu relato</h3>
+                        <div class="step-image">
+                            <img src="https://img.freepik.com/fotos-premium/formulario-de-inscricao-online-para-registro-moderno_31965-280720.jpg?semt=ais_hybrid&w=740&q=80" alt="Imagem de Tutorial 3">
+                        </div>
+                        <p>Acesse a página de relatar e preencha as informações necessárias.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Envie a Foto</h3>
+                        <div class="step-image">
+                            <img src="https://img.freepik.com/fotos-premium/homem-feliz-tirando-selfie-andando-na-rua-da-cidade-cara-sorridente-olhando-para-a-camera-do-lado-de-fora_672594-1381.jpg" alt="Imagem de Tutorial 4">
+                        </div>
+                        <p>Faça o upload da foto do problema. Nossa plataforma aceita diversos formatos de imagem.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <h3>Adicione Informações</h3>
+                        <div class="step-image">
+                            <img src="https://assets-blog.pagseguro.uol.com.br/wp-content/2022/07/emprestar-seu-cartao-de-credito-min.jpg" alt="Imagem de Tutorial 5">
+                        </div>
+                        <p>Informe a localização exata e adicione uma breve descrição para facilitar a identificação do problema.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <h3>Acompanhe o Status</h3>
+                        <div class="step-image">
+                            <img src="https://www.psicologosberrini.com.br/wp-content/uploads/nomofobia-2.jpg" alt="Imagem de Tutorial 6">
+                        </div>
+                        <p>Receba atualizações sobre seu reporte e acompanhe quando o problema for encaminhado e resolvido!</p>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="flex justify-center items-center space-x-20 py-6 mb-14">
+        <!-- About Section -->
+        <section class="about">
+            <div class="about-container">
+                <h2>Sobre o Projeto</h2>
+                <div class="about-content">
+                    <p>O ReparaSP é uma plataforma inovadora desenvolvida para conectar cidadãos e o poder público de forma eficiente e inteligente. Utilizando a tecnologia, agilizamos o processo de identificação e classificação de problemas urbanos em São Paulo.</p>
+                    <p>Nossa missão é tornar as cidades mais responsivas às necessidades da população, facilitando o reporte de problemas de infraestrutura e agilizando o processo de manutenção urbana. Cada reporte contribui para uma cidade melhor e mais organizada.</p>
+                </div>
 
+                <div class="team">
+                    <div class="team-section">
+                        <h3>👨‍💻 Desenvolvedores</h3>
+                        <ul>
+                            <li>Hudson Holanda</li>
+                            <li>Gabriel Cancio</li>
+                            <li>Felipe Figueiredo</li>
+                            <li>Cauã Pronestino</li>
+                        </ul>
+                    </div>
 
-    <!-- Instagram logo -->
-    <img
-      src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg"
-      alt="Black Instagram logo icon on white background"
-      class="w-50 h-25 object-contain"
-      width="60"
-      height="40"
-    />
-    <!-- GitHub logo -->
-    <img
-      src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
-      alt="Black GitHub logo icon on white background"
-      class="w-50 h-25 object-contain"
-      width="80"
-      height="40"
-    />
-    <!-- Centro Paula Souza logo -->
-    <img
-      src="{{url ('assets/img/Logo_CPS.png')}}"
-      alt="Red CPS logo with text Centro Paula Souza below on white background"
-      class="w-50 h-25 object-contain"
-      width="120"
-      height="60"
-    />
-    <!-- Etec logo -->
-    <img
-      src="{{url ('assets/img/Logo-Etec.png')}}"
-      alt="Etec logo with stylized T and text Escola Técnica Estadual on white background"
-      class="w-50 h-25 object-contain"
-      width="160"
-      height="80"
-    />
-  </div>
-
-
-
-
-    <h1 class="text-center font-bold text-xl mb-14">
-    <i class="fas fa-lightbulb mr-2"></i>
-    Relate seu problema em poucos passos!
-   </h1>
-   <section class="flex flex-col md:flex-row md:items-start md:space-x-8 mb-12">
-    <img src ="{{url ('assets/img/Instrução1.png')}}" width="700"/>
-    <div class="md:flex-1">
-     <h3 class="font-bold text-lg mb-3">
-      1°Passo
-     </h3>
-     <p class="text-sm leading-tight">
-      Na parte superior de nosso site acesse relatar.
-     </p>
-    </div>
-   </section>
-   <section class="flex flex-col md:flex-row md:items-start md:space-x-8 mb-12">
-    <div class="md:flex-1 mb-4 md:mb-0">
-     <h2 class="font-bold text-lg mb-3">
-      2°Passo
-     </h2>
-     <p class="text-sm leading-tight">
-      Você será direcionado para esta pagina onde deve apresentar o Problema, CEP e numero do local,<br> e por fim apresentar uma imagem para que saibamos que nâo se trata de uma denúncia falsa.
-     </p>
-    </div>
-     <img src ="{{url ('assets/img/Instrução2.png')}}" width="700"/>   </section>
-   <section class="flex flex-col md:flex-row md:items-start md:space-x-8">
-     <img src ="{{url ('assets/img/Instrução3.png')}}" width="700"/>    <div class="md:flex-1">
-     <h2 class="font-bold text-lg mb-3">
-      3°Passo
-     </h2>
-     <p class="text-sm leading-tight">
-      Por fim clique em Enviar Relato, e Pronto sua denúncia foi registrada em nosso Banco de Dados.
-     </p>
-    </div>
-   </section>
-
-
-   <!-- Div de espaçamento -->
-   <div class="flex justify-center items-center mt-12"></div>
-
-
-    <section class="mb-14 mt-14">
-        <h1 class="text-2xl font-bold mb-6">
-         Extras:
-        </h1>
-        <div class="grid md:grid-cols-2 gap-8">
-        <div>
-         <h2 class="text-xl font-bold mb-4">
-        Objetivo:
-         </h2>
-         <p class="mb-4">
-        Nosso objetivo com o "ReparaSP" é facilitar a comunicação entre órgãos públicos como prefeitura e vereadores e os cidadãos, trazendo a possibilidade dos cidadãos relatarem problemas de infraestrutura e ter suporte nas resoluções.
-         </p>
-         <p>
-        Com isso, melhorar as condições e qualidade das cidades de SP, trazendo progresso pro Principal Estado do Brasil!
-         </p>
-        </div>
-        <div>
-         <h2 class="text-xl font-bold mb-4 text-transform: capitalize">
-          Quem somos:
-         </h2>
-         <p class="mb-4">
-         Nós somos um grupo de TCC do 3º Desenvolvimento de Sistemas da Etec de Carapicuíba.
-         </p>
-         <p class="mb-4">
-         Somos estudantes de programação sempre buscando melhorar, e buscando trazer uma solução que o Estado precisa!
-         </p>
-         <p class="mb-4">
-        Integrantes: Cauã Miguel, Felipe Mangueira, Gabriel Farias, Hudson Yure da Silva Holanda.
-         </p>
-         <p>
-         Coordenador/Orientador: Wesley Castanha Lima, Luís Ricardo de Oliveira.
-         </p>
-        </div>
-        </div>
+                    <div class="team-section">
+                        <h3>🎓 Orientadores</h3>
+                        <ul>
+                            <li>Prof. Luís Ricardo de Oliveira 1</li>
+                            <li>Coord. Wesley Castanha de Lima</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
 
         <script>
@@ -263,7 +249,6 @@
         </script>
 
 
-  </main>
   <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-left">
