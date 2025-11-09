@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meus Relatos</title>
-    <link href="https://reparasp.up.railway.app/assets/css/relatos.css" rel="stylesheet"/>
+    <link href="{{ asset('assets/css/relatos.css') }}" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
 </head>
 <body>
@@ -177,11 +177,14 @@
             <span class="footer-phone">+55 11 4002 8922</span>
         </div>
 
-        <nav class="nav-links">
-            <a href="https://reparasp.up.railway.app/">Home</a>
-            <a href="https://reparasp.up.railway.app/web/relatos">Relatos</a>
-            <a href="https://reparasp.up.railway.app/web/relatar">Relatar</a>
-            <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
+        <!-- Menu -->
+        <nav class="nav-links" id="nav-menu">
+            <a href="{{ route('index') }}">Home</a>
+            <a href="{{ route('reports.index') }}">Relatos</a>
+            @if(!auth('agent')->check())
+            <a href="{{ route('reports.create') }}">Relatar</a>
+            @endif
+            <a href="{{ route('sobre') }}">Sobre</a>
         </nav>
 
         <div class="footer-copy">

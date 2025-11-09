@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relatar</title>
-    <link href="https://reparasp.up.railway.app/assets/css/relatar.css" rel="stylesheet"/>
+    <link href="{{ asset('assets/css/relatar.css') }}" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="{{ asset('assets/leaflet/leaflet.css') }}"/>
+    
 </head>
 <body class="flex flex-col min-h-screen">
 
@@ -92,7 +95,7 @@
                   <label>
                       Título do Relato:
                       <input type="text" name="titulo" id="titulo" placeholder="Ex: Buraco na rua..." maxlength="64" required
-                             style="padding:8px; border:2px solid #ccc; border-radius:6px; font-size:14px; width:18rem;">
+                             style="padding:8px; border:2px solid #ccc; border-radius:6px; font-size:14px; width:95%;">
                   </label>
               </div>
 
@@ -101,27 +104,39 @@
                   <label for="descricao">Descrição:</label>
                   <textarea name="descricao" id="descricao" rows="4" placeholder="Descreva o problema..." required></textarea>
               </div>
+              
+              <!-- Mapa -->
+              <div class="map-container">
+                  <label>Localização:</label>
+                  <div id="map"></div>
+                  <button type="button" id="locate-btn" class="btn-locate">📍 Usar minha localização</button>
+              </div>
 
-              <!-- CEP e Complemento -->
+              <!-- Endereço detectado -->
+              <div class="form-group address-info">
+                  <label>Logradouro:
+                      <input type="text" id="endereco" name="logradouro" readonly>
+                  </label>
+
+                  <label>Bairro:
+                      <input type="text" id="bairro" name="bairro" readonly>
+                  </label>
+
+                  <label>Localidade:
+                      <input type="text" id="cidade" name="localidade" readonly>
+                  </label>
+
+                  <label>CEP:
+                      <input type="text" id="cep" name="cep" readonly>
+                  </label>
+              </div>
+
+              <!-- Referência -->
               <div class="form-group">
-                  <label>
-                      CEP:
-                      <input type="text" id="cep" name="cep" placeholder="00000000" maxlength="8" required
-                             style="padding:8px; border:2px solid #ccc; border-radius:6px; font-size:14px; width:5.5rem;">
-                      <span id="cep-error" style="color:red;font-size:12px;display:none;">Formato inválido</span>
+                  <label>Referência (Opcional):
+                      <input type="text" name="referencia" id="referencia" placeholder="Ex: Próximo ao mercado..." 
+                      style="padding: 8px; border: 2px solid #ccc; border-radius: 6px; ont-size: 14px; background: #f7f7f7; color: #333;">
                   </label>
-
-                  <label>
-                      Referência (Opcional):
-                      <input type="text" name="referencia" id="referencia" placeholder="Ex: Próximo ao mercado..." maxlength="64"
-                             style="padding:8px; border:2px solid #ccc; border-radius:6px; font-size:14px; width:15rem;">
-                  </label>
-
-                  <!-- Campos ocultos preenchidos pelo ViaCEP -->
-                  <input type="hidden" name="logradouro" id="endereco">
-                  <input type="hidden" name="complemento" id="complemento">
-                  <input type="hidden" name="bairro" id="bairro">
-                  <input type="hidden" name="localidade" id="cidade">
               </div>
 
               <!-- Upload da imagem -->
@@ -164,6 +179,79 @@
           document.addEventListener('click', () => {
               document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
           });
+
+
+        //Sessão de configuração do OpenStreetMap, Leaflet e Nomination(OSM)
+        document.addEventListener('DOMContentLoaded', function () {
+        const map = L.map('map').setView([-23.55, -46.63], 7);
+
+        // Tile Layer OSM
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        let marker;
+
+        // Função de localização
+        document.getElementById('locate-btn').addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                alert('Seu navegador não suporta geolocalização.');
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(success, error);
+        });
+
+        function success(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            map.setView([lat, lon], 17);
+
+            if (marker) map.removeLayer(marker);
+            marker = L.marker([lat, lon]).addTo(map);
+
+            // Faz o reverse geocoding (busca endereço)
+            fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&addressdetails=1`)
+                .then(res => res.json())
+                .then(data => {
+                    const addr = data.address;
+                    document.getElementById('endereco').value = addr.road || '';
+                    document.getElementById('bairro').value = addr.suburb || addr.neighbourhood || '';
+                    document.getElementById('cidade').value = addr.city || addr.town || addr.village || '';
+                    document.getElementById('cep').value = addr.postcode || '';
+
+                    // Adiciona popup
+                    marker.bindPopup(`<b>${addr.road || 'Endereço desconhecido'}</b><br>${addr.city || ''}`).openPopup();
+                })
+                .catch(() => alert('Não foi possível obter o endereço.'));
+        }
+
+        function error() {
+            alert('Não foi possível obter sua localização.');
+        }
+
+        // Clique manual no mapa
+        map.on('click', function (e) {
+            const { lat, lng } = e.latlng;
+            if (marker) map.removeLayer(marker);
+            marker = L.marker([lat, lng]).addTo(map);
+            map.setView([lat, lng], 17);
+
+            fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`)
+                .then(res => res.json())
+                .then(data => {
+                    const addr = data.address;
+                    document.getElementById('endereco').value = addr.road || '';
+                    document.getElementById('bairro').value = addr.suburb || addr.neighbourhood || '';
+                    document.getElementById('cidade').value = addr.city || addr.town || addr.village || '';
+                    document.getElementById('cep').value = addr.postcode || '';
+
+                    marker.bindPopup(`<b>${addr.road || 'Endereço desconhecido'}</b><br>${addr.city || ''}`).openPopup();
+                });
+        });
+    });
         </script>
   </main>
 
@@ -176,18 +264,21 @@
           <span class="footer-phone">+55 11 4002 8922</span>
       </div>
 
-      <nav class="nav-links">
-            <a href="https://reparasp.up.railway.app/">Home</a>
-            <a href="https://reparasp.up.railway.app/web/relatos">Relatos</a>
-            <a href="https://reparasp.up.railway.app/web/relatar" class="active">Relatar</a>
-            <a href="https://reparasp.up.railway.app/web/sobre">Sobre</a>
-        </nav>
+      <!-- Menu -->
+      <nav class="nav-links" id="nav-menu">
+          <a href="{{ route('index') }}">Home</a>
+          <a href="{{ route('reports.index') }}">Relatos</a>
+          @if(!auth('agent')->check())
+          <a href="{{ route('reports.create') }}" class="active">Relatar</a>
+          @endif
+          <a href="{{ route('sobre') }}">Sobre</a>
+      </nav>
 
       <div class="footer-copy">
           Copyright © Etec Carapicuíba
       </div>
   </footer>
 
-
+    <script src="{{ asset('assets/leaflet/leaflet.js') }}"></script>
 </body>
 </html>
