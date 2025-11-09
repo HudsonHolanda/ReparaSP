@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Relato</title>
-    <link href="{{ asset('assets/css/relatar.css') }}" rel="stylesheet"/>
+    <link href="https://reparasp.up.railway.app/assets/css/relatar.css" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://reparasp.up.railway.app/assets/leaflet/leaflet.css"/>
 </head>
 <body class="flex flex-col min-h-screen">
 
@@ -205,5 +207,6 @@
       </div>
   </footer>
 
+  <script src="https://reparasp.up.railway.app/assets/leaflet/leaflet.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('assets/css/dashboard.css') }}">
+    <link rel="stylesheet" href="https://reparasp.up.railway.app/assets/css/dashboard.css">
     <title>Dashboard - Infraestrutura</title>
 </head>
 <body>
