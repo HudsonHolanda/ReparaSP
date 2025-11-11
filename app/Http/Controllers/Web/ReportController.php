@@ -27,6 +27,8 @@ class ReportController extends Controller
             'bairro' => 'nullable|string|max:255',
             'localidade' => 'nullable|string|max:255',
             'referencia' => 'nullable|string|max:255',
+            'latitude' => 'nullable|numeric',
+            'longitude' => 'nullable|numeric',
             'imagem' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
@@ -39,6 +41,8 @@ class ReportController extends Controller
             'bairro'       => $request->bairro,
             'localidade'   => $request->localidade,
             'referencia'   => $request->referencia,
+            'latitude'     => $request->latitude,
+            'longitude'    => $request->longitude,
             'imagem'       => $request->file('imagem')->store('imagens', 'public'),
             'status'       => 'pendente',
             'user_id'      => Auth::id(),
@@ -89,6 +93,8 @@ class ReportController extends Controller
             'bairro' => 'nullable|string|max:255',
             'localidade' => 'nullable|string|max:255',
             'referencia' => 'nullable|string|max:255',
+            'latitude' => 'nullable|numeric',
+            'longitude' => 'nullable|numeric',
             'imagem' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
@@ -101,6 +107,8 @@ class ReportController extends Controller
             'bairro'       => $request->bairro,
             'localidade'   => $request->localidade,
             'referencia'   => $request->referencia,
+            'latitude'     => $request->latitude,
+            'longitude'    => $request->longitude,
         ]);
 
         // Atualiza imagem se for enviada

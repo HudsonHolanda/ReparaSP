@@ -131,6 +131,9 @@
                   </label>
               </div>
 
+              <input type="hidden" id="latitude" name="latitude">
+              <input type="hidden" id="longitude" name="longitude">
+
               <!-- Referência -->
               <div class="form-group">
                   <label>Referência (Opcional):
@@ -221,6 +224,8 @@
                     document.getElementById('bairro').value = addr.suburb || addr.neighbourhood || '';
                     document.getElementById('cidade').value = addr.city || addr.town || addr.village || '';
                     document.getElementById('cep').value = addr.postcode || '';
+                    document.getElementById('latitude').value = lat;
+                    document.getElementById('longitude').value = lon;
 
                     // Adiciona popup
                     marker.bindPopup(`<b>${addr.road || 'Endereço desconhecido'}</b><br>${addr.city || ''}`).openPopup();
@@ -247,6 +252,9 @@
                     document.getElementById('bairro').value = addr.suburb || addr.neighbourhood || '';
                     document.getElementById('cidade').value = addr.city || addr.town || addr.village || '';
                     document.getElementById('cep').value = addr.postcode || '';
+                    document.getElementById('latitude').value = lat;
+                    document.getElementById('longitude').value = lng;
+
 
                     marker.bindPopup(`<b>${addr.road || 'Endereço desconhecido'}</b><br>${addr.city || ''}`).openPopup();
                 });

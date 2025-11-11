@@ -1,14 +1,38 @@
+{{-- resources/views/web/dashboard.blade.php --}}
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://reparasp.up.railway.app/assets/css/dashboard.css">
-    <title>Dashboard - Infraestrutura</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard - ReparaSP</title>
+
+    <link href="{{ url('assets/css/dashboard.css') }}" rel="stylesheet"/>
+    {{-- Leaflet CSS e MarkerCluster CSS (CDN único) --}}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="" crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+    <style>
+      /* Garante altura mínima dos mapas (você pode mover para seu CSS) */
+      #map, #heatmap {
+        width: 100%;
+        height: 420px;
+        border-radius: 8px;
+      }
+      /* popup content */
+      .popup-content h3 { margin:0 0 6px; font-size:16px; }
+      .stat-value { font-size: 1.6rem; font-weight: 700; }
+      /* botão das listas para foco */
+      .relato-item { cursor: pointer; padding:10px; border-bottom:1px solid #f0f0f0; }
+      .relato-item:hover { background:#f7f7fb; }
+
+      .leaflet-heatmap-layer {
+        mix-blend-mode: multiply; /* mistura melhor com o mapa base */
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <!-- HEADER -->
+    <!-- HEADER -->
     <header class="header">
         <div class="logo">
             <img src="{{ url('assets/img/logo.png') }}" alt="Mapa de SP">
@@ -77,70 +101,73 @@
             @endauth
         </div>
     </header>
-        <br>
-        <h1>Dashboard de Infraestrutura</h1>
-        <p class="subtitle">Gestão de Relatos e Manutenções</p>
 
+    <main class="container">
+        <header>
+            <h1>Dashboard de Infraestrutura</h1>
+            <p class="subtitle">Gestão de Relatos e Manutenções com Geolocalização</p>
+        </header>
+
+        {{-- Estatísticas calculadas a partir de $relatos --}}
+        @php
+            // garante que $relatos seja coleção (caso controller envie array)
+            $reportsCollection = collect($relatos ?? []);
+            $totalPendentes = $reportsCollection->where('status','pendente')->count();
+            $totalAndamento = $reportsCollection->where('status','em-andamento')->count();
+            $totalConcluidos = $reportsCollection->where('status','concluido')->count();
+            // urgentes: aqui eu considerarei 'urgente' se campo 'urgente' existir e for truthy
+            $totalUrgentes = $reportsCollection->where('urgente', true)->count();
+        @endphp
 
         <div class="stats-grid">
             <div class="stat-card pendente">
                 <h3>Pendentes</h3>
-                <div class="stat-value" id="stat-pendente">
-                    <!-- PHP: ?php echo $totalPendentes; ?> -->
-                    23
-                </div>
+                <div class="stat-value" id="stat-pendente">{{ $totalPendentes }}</div>
             </div>
             <div class="stat-card em-andamento">
                 <h3>Em Andamento</h3>
-                <div class="stat-value" id="stat-andamento">
-                    <!-- PHP: ?php echo $totalAndamento; ?> -->
-                    15
-                </div>
+                <div class="stat-value" id="stat-andamento">{{ $totalAndamento }}</div>
             </div>
             <div class="stat-card concluido">
-                <h3>Concluídos (mês)</h3>
-                <div class="stat-value" id="stat-concluido">
-                    <!-- PHP: ?php echo $totalConcluidos; ?> -->
-                    87
-                </div>
+                <h3>Concluídos</h3>
+                <div class="stat-value" id="stat-concluido">{{ $totalConcluidos }}</div>
             </div>
             <div class="stat-card urgente">
                 <h3>Urgentes</h3>
-                <div class="stat-value" id="stat-urgente">
-                    <!-- PHP: ?php echo $totalUrgentes; ?> -->
-                    5
-                </div>
+                <div class="stat-value" id="stat-urgente">{{ $totalUrgentes }}</div>
+            </div>
+        </div>
+
+        <div class="maps-section">
+            <div class="card">
+                <h2>Mapa de Relatos</h2>
+                <div class="map-container"><div id="map"></div></div>
+            </div>
+
+            <div class="card">
+                <h2>Mapa de Calor</h2>
+                <div class="map-container"><div id="heatmap"></div></div>
             </div>
         </div>
 
         <div class="main-content">
             <div class="card">
-                <h2>📋 Relatos Recentes</h2>
+                <h2>Relatos Recentes</h2>
                 <div class="filters">
-                    <button class="filter-btn active" onclick="filtrarRelatos('todos')">Todos</button>
-                    <button class="filter-btn" onclick="filtrarRelatos('pendente')">Pendentes</button>
-                    <button class="filter-btn" onclick="filtrarRelatos('em-andamento')">Em Andamento</button>
-                    <button class="filter-btn" onclick="filtrarRelatos('concluido')">Concluídos</button>
+                    <button class="filter-btn active" data-filter="todos">Todos</button>
+                    <button class="filter-btn" data-filter="pendente">Pendentes</button>
+                    <button class="filter-btn" data-filter="em-andamento">Em Andamento</button>
+                    <button class="filter-btn" data-filter="concluido">Concluídos</button>
                 </div>
+
                 <div id="lista-relatos">
-                    <!-- PHP LOOP AQUI:
-                    ?php foreach($relatos as $relato): ?>
-                        <div class="relato-item ?php echo $relato['status']; ?>">
-                            <div class="relato-header">
-                                <span class="relato-id">?php echo $relato['id']; ?></span>
-                                <span class="status-badge ?php echo $relato['status']; ?>">
-                                    ?php echo ucfirst($relato['status']); ?>
-                                </span>
-                            </div>
-                            <div class="relato-desc">?php echo $relato['descricao']; ?></div>
-                            <div class="relato-meta">
-                                <span> ?php echo $relato['local']; ?></span>
-                                <span> ?php echo date('d/m/Y', strtotime($relato['data'])); ?></span>
-                                <span> ?php echo $relato['categoria']; ?></span>
-                            </div>
+                    {{-- Se quiser, renderiza já do PHP (progressive enhancement), mas o JS também preencherá --}}
+                    @foreach($reportsCollection->sortByDesc('created_at') as $r)
+                        <div class="relato-item" data-lat="{{ $r['latitude'] ?? '' }}" data-lng="{{ $r['longitude'] ?? '' }}" data-status="{{ $r['status'] ?? '' }}" onclick="focusOnMapFromElem(this)">
+                            <div><strong>#{{ $r['id'] ?? $r['titulo'] ?? '' }}</strong> — {{ \Illuminate\Support\Str::limit($r['descricao'] ?? '', 120) }}</div>
+                            <small>{{ ($r['logradouro'] ?? '') . ' ' . ($r['bairro'] ?? '') . ' - ' . ($r['localidade'] ?? '') }}</small>
                         </div>
-                    ?php endforeach; ?>
-                    -->
+                    @endforeach
                 </div>
             </div>
 
@@ -148,186 +175,24 @@
                 <div class="card" style="margin-bottom: 25px;">
                     <h2>Prioridade Alta</h2>
                     <ul class="prioridade-lista" id="lista-prioridades">
-                        <!-- PHP LOOP AQUI:
-                        ?php foreach($relatosUrgentes as $urgente): ?>
-                            <li class="prioridade-item">
+                        @foreach($reportsCollection->where('urgente', true)->take(8) as $u)
+                            <li class="prioridade-item" onclick="jumpToCoords({{ $u['latitude'] ?? 'null' }}, {{ $u['longitude'] ?? 'null' }})">
                                 <div class="info">
-                                    <div class="titulo">?php echo $urgente['descricao']; ?></div>
-                                    <div class="local">?php echo $urgente['local']; ?></div>
+                                    <div class="titulo">{{ \Illuminate\Support\Str::limit($u['descricao'] ?? '', 80) }}</div>
+                                    <div class="local">{{ ($u['logradouro'] ?? '') . ' - ' . ($u['localidade'] ?? '') }}</div>
                                 </div>
-                                <span class="urgencia-badge">URGENTE</span>
                             </li>
-                        ?php endforeach; ?>
-                        -->
+                        @endforeach
                     </ul>
                 </div>
 
                 <div class="card">
                     <h2>Relatos por Categoria</h2>
-                    <div class="chart-container" id="chart">
-                        <!-- PHP: Gerar gráfico com dados do banco -->
-                    </div>
+                    <div class="chart-container" id="chart"></div>
                 </div>
             </div>
         </div>
-    </div>
-
-    <script>
-          // Toggle do menu hambúrguer
-          const hamburger = document.getElementById('hamburger');
-          const navMenu = document.getElementById('nav-menu');
-
-          hamburger.addEventListener('click', () => {
-              hamburger.classList.toggle('active');
-              navMenu.classList.toggle('active');
-          });
-
-          // Garante que todos os dropdowns (mobile e desktop) funcionem
-          document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
-              toggle.addEventListener('click', (e) => {
-                  e.stopPropagation(); // Evita conflito com outros cliques
-                  const dropdown = toggle.parentElement;
-
-                  // Fecha outros dropdowns abertos
-                  document.querySelectorAll('.dropdown').forEach(d => {
-                      if (d !== dropdown) d.classList.remove('active');
-                  });
-
-                  // Alterna o menu atual
-                  dropdown.classList.toggle('active');
-              });
-          });
-
-          // Fecha o menu ao clicar fora (opcional, melhora UX)
-          document.addEventListener('click', () => {
-              document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
-          });
-
-
-        // DADOS DE EXEMPLO - Substituir por dados do PHP/banco
-        // No PHP, você pode fazer: const relatos = ?php echo json_encode($relatosDoBanco); ?>;
-        
-        const relatos = [
-            { id: 'INF-2024-001', desc: 'Vazamento de água no prédio A', status: 'em-andamento', local: 'Prédio A - 2º andar', data: '28/10/2024', categoria: 'Hidráulica', urgente: true },
-            { id: 'INF-2024-002', desc: 'Lâmpadas queimadas no corredor', status: 'pendente', local: 'Prédio B - Térreo', data: '29/10/2024', categoria: 'Elétrica', urgente: false },
-            { id: 'INF-2024-003', desc: 'Porta com fechadura quebrada', status: 'pendente', local: 'Sala 305', data: '30/10/2024', categoria: 'Estrutura', urgente: false },
-            { id: 'INF-2024-004', desc: 'Ar condicionado não funciona', status: 'em-andamento', local: 'Auditório', data: '27/10/2024', categoria: 'Climatização', urgente: true },
-            { id: 'INF-2024-005', desc: 'Pintura descascada na parede', status: 'pendente', local: 'Recepção', data: '31/10/2024', categoria: 'Pintura', urgente: false },
-            { id: 'INF-2024-006', desc: 'Infiltração no teto', status: 'em-andamento', local: 'Biblioteca', data: '26/10/2024', categoria: 'Hidráulica', urgente: true },
-            { id: 'INF-2024-007', desc: 'Tomadas sem energia', status: 'concluido', local: 'Laboratório 2', data: '25/10/2024', categoria: 'Elétrica', urgente: false },
-            { id: 'INF-2024-008', desc: 'Vidro trincado na janela', status: 'pendente', local: 'Sala 101', data: '30/10/2024', categoria: 'Estrutura', urgente: true }
-        ];
-
-        // PHP: const categorias = ?php echo json_encode($categoriasDoBanco); ?>;
-        const categorias = {
-            'Hidráulica': 12,
-            'Elétrica': 18,
-            'Estrutura': 8,
-            'Climatização': 15,
-            'Pintura': 6
-        };
-
-        function renderizarRelatos(filtro = 'todos') {
-            const lista = document.getElementById('lista-relatos');
-            const relatosFiltrados = filtro === 'todos' 
-                ? relatos 
-                : relatos.filter(r => r.status === filtro);
-
-            lista.innerHTML = relatosFiltrados.map(relato => `
-                <div class="relato-item ${relato.status}">
-                    <div class="relato-header">
-                        <span class="relato-id">${relato.id}</span>
-                        <span class="status-badge ${relato.status}">
-                            ${relato.status === 'pendente' ? 'Pendente' : 
-                              relato.status === 'em-andamento' ? 'Em Andamento' : 'Concluído'}
-                        </span>
-                    </div>
-                    <div class="relato-desc">${relato.desc}</div>
-                    <div class="relato-meta">
-                        <span> ${relato.local}</span>
-                        <span> ${relato.data}</span>
-                        <span> ${relato.categoria}</span>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderizarPrioridades() {
-            const lista = document.getElementById('lista-prioridades');
-            const urgentes = relatos.filter(r => r.urgente && r.status !== 'concluido');
-
-            lista.innerHTML = urgentes.map(relato => `
-                <li class="prioridade-item">
-                    <div class="info">
-                        <div class="titulo">${relato.desc}</div>
-                        <div class="local">${relato.local}</div>
-                    </div>
-                    <span class="urgencia-badge">URGENTE</span>
-                </li>
-            `).join('');
-        }
-
-        function renderizarGrafico() {
-            const chart = document.getElementById('chart');
-            const maxValor = Math.max(...Object.values(categorias));
-
-            chart.innerHTML = Object.entries(categorias).map(([cat, valor]) => {
-                const altura = (valor / maxValor) * 180;
-                return `
-                    <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
-                        <div class="chart-bar" style="height: ${altura}px;">
-                            <div class="chart-value">${valor}</div>
-                        </div>
-                        <div class="chart-label">${cat}</div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function filtrarRelatos(filtro) {
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
-            renderizarRelatos(filtro);
-        }
-
-        // Inicializar o dashboard
-        renderizarRelatos();
-        renderizarPrioridades();
-        renderizarGrafico();
-
-        /* 
-        ===============================================
-        EXEMPLO DE INTEGRAÇÃO PHP
-        ===============================================
-        
-        Para usar com banco de dados, substitua os arrays JavaScript por:
-        
-        const relatos = ?php echo json_encode($relatosDoBanco); ?>;
-        const categorias = ?php echo json_encode($categoriasDoBanco); ?>;
-        
-        Exemplo de query SQL:
-        
-        // Buscar relatos
-        $sql = "SELECT id, descricao, status, local, data, categoria, urgente 
-                FROM relatos 
-                ORDER BY data DESC 
-                LIMIT 20";
-        $relatos = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-        
-        // Estatísticas
-        $totalPendentes = $pdo->query("SELECT COUNT(*) FROM relatos WHERE status='pendente'")->fetchColumn();
-        $totalAndamento = $pdo->query("SELECT COUNT(*) FROM relatos WHERE status='em-andamento'")->fetchColumn();
-        $totalConcluidos = $pdo->query("SELECT COUNT(*) FROM relatos WHERE status='concluido' AND MONTH(data)=MONTH(NOW())")->fetchColumn();
-        $totalUrgentes = $pdo->query("SELECT COUNT(*) FROM relatos WHERE urgente=1 AND status!='concluido'")->fetchColumn();
-        
-        // Categorias para gráfico
-        $sqlCat = "SELECT categoria, COUNT(*) as total FROM relatos GROUP BY categoria";
-        $resultCat = $pdo->query($sqlCat)->fetchAll(PDO::FETCH_ASSOC);
-        $categorias = array_column($resultCat, 'total', 'categoria');
-        */
-    </script>
+    </main>
 
     <!-- FOOTER -->
     <footer class="footer">
@@ -340,7 +205,7 @@
 
         <!-- Menu -->
         <nav class="nav-links" id="nav-menu">
-            <a href="{{ route('index') }}">Home</a>
+            <a href="{{ route('index') }}" class="active">Home</a>
             <a href="{{ route('reports.index') }}">Relatos</a>
             @if(!auth('agent')->check())
             <a href="{{ route('reports.create') }}">Relatar</a>
@@ -352,5 +217,148 @@
             Copyright © Equipe ReparaSP, todos os direitos reservados
         </div>
     </footer>
+
+    {{-- SCRIPTS --}}
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Recebe relatos do backend (blade converte)
+        const relatosRaw = @json($reportsCollection->values());
+        // Normaliza e filtra apenas records com lat/lng válidos
+        const relatos = relatosRaw.map(r => ({
+            id: r.id ?? null,
+            descricao: r.descricao ?? r.titulo ?? '',
+            status: r.status ?? '',
+            logradouro: r.logradouro ?? '',
+            bairro: r.bairro ?? '',
+            localidade: r.localidade ?? '',
+            created_at: r.created_at ?? r.createdAt ?? null,
+            urgente: !!r.urgente,
+            lat: r.latitude ? parseFloat(r.latitude) : null,
+            lng: r.longitude ? parseFloat(r.longitude) : null
+        }));
+
+        // ---- Helpers ----
+        function hasValidCoords(item){ return item.lat !== null && !isNaN(item.lat) && item.lng !== null && !isNaN(item.lng); }
+
+        // ---------- Inicializa mapa de relatos ----------
+        const map = L.map('map').setView([-23.55, -46.63], 10);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors' }).addTo(map);
+
+        const markers = L.markerClusterGroup();
+
+        const statusColors = { 'pendente':'#FF9B54', 'em-andamento':'#7180B9', 'concluido':'#333' };
+
+        relatos.forEach(r => {
+            if (!hasValidCoords(r)) return;
+            const color = statusColors[r.status] || '#777';
+            const icon = L.divIcon({
+                className: 'custom-marker',
+                html: `<div style="background:${color}; width:18px; height:18px; border-radius:50%; border:2px solid #fff;"></div>`,
+                iconSize: [18,18],
+                iconAnchor: [9,9]
+            });
+            const marker = L.marker([r.lat, r.lng], { icon });
+            marker.bindPopup(`<div class="popup-content"><h3>${escapeHtml(r.descricao)}</h3><div>${escapeHtml((r.logradouro||'') + ' ' + (r.bairro||'') + ' - ' + (r.localidade||''))}</div><small>${r.created_at ? new Date(r.created_at).toLocaleDateString() : ''}</small></div>`);
+            markers.addLayer(marker);
+        });
+
+        map.addLayer(markers);
+
+        // centraliza mapa nos bounds se tiver marcadores
+        if (markers.getLayers().length) {
+            try {
+                map.fitBounds(markers.getBounds().pad(0.2));
+            } catch(e){ console.warn('fitBounds:', e); }
+        }
+
+        // ---------- Inicializa mapa de calor ----------
+        const heatmapMap = L.map('heatmap').setView(map.getCenter(), map.getZoom());
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors', opacity: 0.9
+        }).addTo(heatmapMap);
+
+        // Filtra relatos com coordenadas válidas
+        const heatData = relatos.filter(hasValidCoords).map(r => [
+            r.lat,
+            r.lng,
+            r.urgente ? 1.0 : 0.6 // intensidade um pouco maior para urgentes
+        ]);
+
+        if (heatData.length) {
+            const heat = L.heatLayer(heatData, {
+                 radius: 20,       // tamanho dos "pontos" de calor
+                 blur: 25,         // suaviza a borda (arredonda)
+                 maxZoom: 13,      // mantém forma ao diminuir zoom
+                 minOpacity: 0.3,  // deixa o mapa mais leve e transparente
+                 gradient: {
+                    0.1: 'rgba(0, 0, 255, 0.2)',    // azul claro
+                    0.3: 'rgba(0, 255, 255, 0.4)',  // ciano
+                    0.5: 'rgba(255, 255, 0, 0.5)',  // amarelo
+                    0.7: 'rgba(255, 128, 0, 0.6)',  // laranja
+                    1.0: 'rgba(255, 0, 0, 0.7)'     // vermelho vivo no centro
+        }
+            }).addTo(heatmapMap);
+
+            // Ajusta visualização automática
+            try {
+                heatmapMap.fitBounds(L.latLngBounds(heatData.map(p => [p[0], p[1]])));
+            } catch (e) {}
+        } else {
+            console.warn('Nenhum ponto de calor disponível');
+        }
+
+        // ---------- Renderiza listas com JS (ainda tem os itens do blade, mas isso re-renderiza/filtra) ----------
+        function renderRelatos(filter='todos'){
+            const container = document.getElementById('lista-relatos');
+            const list = relatos.filter(r => {
+                if (filter==='todos') return true;
+                return (r.status === filter);
+            }).sort((a,b) => (new Date(b.created_at||0) - new Date(a.created_at||0)));
+            container.innerHTML = list.map(r => `
+                <div class="relato-item" data-lat="${r.lat ?? ''}" data-lng="${r.lng ?? ''}" data-status="${r.status}">
+                    <div><strong>#${r.id ?? ''}</strong> — ${truncate(r.descricao, 120)}</div>
+                    <small>${escapeHtml(r.logradouro || '')} ${escapeHtml(r.bairro || '')} — ${escapeHtml(r.localidade || '')}</small>
+                </div>
+            `).join('');
+            // adiciona listeners para foco
+            container.querySelectorAll('.relato-item').forEach(el => el.addEventListener('click', ()=> focusOnMapFromElem(el)));
+        }
+        renderRelatos();
+
+        // filtros
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function(e){
+                document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+                this.classList.add('active');
+                renderRelatos(this.dataset.filter);
+            });
+        });
+
+        // Função ao clicar na lista: centraliza no marker (se tiver coords)
+        window.focusOnMapFromElem = function(elem){
+            const lat = parseFloat(elem.dataset.lat);
+            const lng = parseFloat(elem.dataset.lng);
+            if (!isNaN(lat) && !isNaN(lng)) {
+                map.setView([lat,lng], 18);
+                L.popup().setLatLng([lat,lng]).setContent(elem.querySelector('div').innerHTML).openOn(map);
+            } else {
+                alert('Localização deste relato não disponível.');
+            }
+        };
+
+        window.jumpToCoords = function(lat, lng){
+            if (!lat || !lng) return alert('Coordenadas inválidas.');
+            map.setView([lat, lng], 18);
+        };
+
+        // pequenas helpers
+        function truncate(s, n){ return s.length>n? s.slice(0,n-1)+'…': s; }
+        function escapeHtml(unsafe){ return String(unsafe||'').replace(/[&<>"'`]/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;', '`':'&#96;' })[c]); }
+    });
+    </script>
 </body>
 </html>

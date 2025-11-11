@@ -131,6 +131,9 @@
                   </label>
               </div>
 
+              <input type="hidden" id="latitude" name="latitude">
+              <input type="hidden" id="longitude" name="longitude">
+
               <!-- Referência -->
               <div class="form-group">
                   <label>Referência (Opcional):
@@ -180,8 +183,89 @@
           document.addEventListener('click', () => {
               document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
           });
+
+
+          //Sessão de configuração do OpenStreetMap, Leaflet e Nomination(OSM)
+        document.addEventListener('DOMContentLoaded', function () {
+        const map = L.map('map').setView([-23.55, -46.63], 7);
+
+        // Tile Layer OSM
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        let marker;
+
+        // Função de localização
+        document.getElementById('locate-btn').addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                alert('Seu navegador não suporta geolocalização.');
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(success, error);
+        });
+
+        function success(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            map.setView([lat, lon], 17);
+
+            if (marker) map.removeLayer(marker);
+            marker = L.marker([lat, lon]).addTo(map);
+
+            // Faz o reverse geocoding (busca endereço)
+            fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&addressdetails=1`)
+                .then(res => res.json())
+                .then(data => {
+                    const addr = data.address;
+                    document.getElementById('endereco').value = addr.road || '';
+                    document.getElementById('bairro').value = addr.suburb || addr.neighbourhood || '';
+                    document.getElementById('cidade').value = addr.city || addr.town || addr.village || '';
+                    document.getElementById('cep').value = addr.postcode || '';
+                    document.getElementById('latitude').value = lat;
+                    document.getElementById('longitude').value = lon;
+
+                    // Adiciona popup
+                    marker.bindPopup(`<b>${addr.road || 'Endereço desconhecido'}</b><br>${addr.city || ''}`).openPopup();
+                })
+                .catch(() => alert('Não foi possível obter o endereço.'));
+        }
+
+        function error() {
+            alert('Não foi possível obter sua localização.');
+        }
+
+        // Clique manual no mapa
+        map.on('click', function (e) {
+            const { lat, lng } = e.latlng;
+            if (marker) map.removeLayer(marker);
+            marker = L.marker([lat, lng]).addTo(map);
+            map.setView([lat, lng], 17);
+
+            fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`)
+                .then(res => res.json())
+                .then(data => {
+                    const addr = data.address;
+                    document.getElementById('endereco').value = addr.road || '';
+                    document.getElementById('bairro').value = addr.suburb || addr.neighbourhood || '';
+                    document.getElementById('cidade').value = addr.city || addr.town || addr.village || '';
+                    document.getElementById('cep').value = addr.postcode || '';
+                    document.getElementById('latitude').value = lat;
+                    document.getElementById('longitude').value = lng;
+
+                    marker.bindPopup(`<b>${addr.road || 'Endereço desconhecido'}</b><br>${addr.city || ''}`).openPopup();
+                });
+        });
+    });
         </script>
+
+        <script src="https://reparasp.up.railway.app/assets/leaflet/leaflet.js"></script>
   </main>
+
+  
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -207,6 +291,5 @@
       </div>
   </footer>
 
-  <script src="https://reparasp.up.railway.app/assets/leaflet/leaflet.js"></script>
 </body>
 </html>

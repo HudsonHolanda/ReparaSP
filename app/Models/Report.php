@@ -18,6 +18,8 @@ class Report extends Model
         'bairro',
         'localidade',
         'referencia',
+        'latitude',
+        'longitude',
         'imagem',
         'status',
         'user_id'

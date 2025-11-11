@@ -12,7 +12,7 @@
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
         }
 
@@ -259,6 +259,13 @@
         .stat-card.concluido .stat-value { color: #FF9B54; }
         .stat-card.urgente { background: #FF9B54; border-color: #000000; }
 
+        .maps-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
         .main-content {
             display: grid;
             grid-template-columns: 2fr 1fr;
@@ -280,6 +287,18 @@
             font-size: 20px;
             border-bottom: 3px solid #FF9B54;
             padding-bottom: 10px;
+        }
+
+        .map-container {
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        #map, #heatmap {
+            height: 100%;
+            width: 100%;
         }
 
         .filters {
@@ -320,6 +339,7 @@
             border-radius: 8px;
             transition: all 0.3s ease;
             border: 1px solid #e5e5e5;
+            cursor: pointer;
         }
 
         .relato-item:hover {
@@ -461,18 +481,42 @@
             font-size: 14px;
         }
 
-        .php-note {
-            background: #FF9B54;
-            color: #000000;
-            padding: 15px;
+        .leaflet-popup-content-wrapper {
             border-radius: 8px;
-            margin-bottom: 20px;
             border: 2px solid #000000;
-            font-size: 14px;
-            font-weight: 600;
         }
 
-        @media (max-width: 1024px) {
+        .popup-content {
+            padding: 10px;
+        }
+
+        .popup-content h3 {
+            color: #000000;
+            font-size: 16px;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #FF9B54;
+            padding-bottom: 5px;
+        }
+
+        .popup-content p {
+            margin: 5px 0;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .popup-content .status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 1200px) {
+            .maps-section {
+                grid-template-columns: 1fr;
+            }
             .main-content {
                 grid-template-columns: 1fr;
             }
