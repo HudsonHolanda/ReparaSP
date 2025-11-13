@@ -46,6 +46,26 @@
         </div>
         @endif
 
+        @auth('web')
+            <div class="user-menu mobile-only">
+                <a href="{{ route('reports.my') }}" class="btn white">Meus Relatos</a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn red">Sair</button>
+                </form>
+            </div>
+        @endauth
+
+        @auth('agent')
+            <div class="user-menu mobile-only">
+                <a href="{{ route('dashboard') }}" class="btn white">Dashboard</a>
+                <form method="POST" action="{{ route('agent.logout') }}">
+                    @csrf
+                    <button type="submit" class="btn red">Sair</button>
+                </form>
+            </div>
+        @endauth
+
     </nav>
 
     <!-- Botões / dropdown fora do nav -->

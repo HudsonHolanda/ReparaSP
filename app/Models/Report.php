@@ -22,11 +22,20 @@ class Report extends Model
         'longitude',
         'imagem',
         'status',
-        'user_id'
+        'user_id',
+        'urgente',
+        'apoios',
+        'usuarios_apoiaram'
     ];
 
     public function user()
     {
         return $this->belongsTo(User::class);
     }
+
+    protected $casts = [
+        'usuarios_apoiaram' => 'array',
+        'urgente' => 'boolean',
+    ];
+
 }

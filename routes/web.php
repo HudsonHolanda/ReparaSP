@@ -24,6 +24,12 @@ Route::post('web/relatar', [ReportController::class, 'store'])
 // Listagem de relatos (pode ser pública)
 Route::get('web/relatos', [ReportController::class, 'index'])->name('reports.index');
 
+// Rota de apoio a relatos
+Route::post('/reports/{id}/apoiar', [App\Http\Controllers\Web\ReportController::class, 'apoiar'])
+    ->name('reports.apoiar');
+
+
+
 // Meus Relatos
 Route::get('web/meus-relatos', [ReportController::class, 'meusRelatos'])
     ->middleware('auth')
@@ -48,9 +54,12 @@ Route::get('/agente', [AgentAuthController::class, 'page'])->name('agent.page');
 Route::post('/agente', [AgentAuthController::class, 'registerOrLogin'])->name('agent.auth');
 Route::post('/agente/logout', [AgentAuthController::class, 'logout'])->name('agent.logout');
 
-// Dashboard protegido
+// Dashboard, detalhes do relato e atualização de status protegidos
 Route::middleware('auth:agent')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/relatos/{id}', [ReportController::class, 'show'])->name('reports.show');
 });
+Route::middleware('auth:agent')->put('/dashboard/relatos/{id}/status', [DashboardController::class, 'atualizarStatus']);
+
 
 

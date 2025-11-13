@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Dashboard - ReparaSP</title>
 
-    <link href="{{ url('assets/css/dashboard.css') }}" rel="stylesheet"/>
+    <link href="https://reparasp.up.railway.app/assets/css/dashboard.css" rel="stylesheet"/>
     {{-- Leaflet CSS e MarkerCluster CSS (CDN único) --}}
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="" crossorigin=""/>
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
@@ -66,6 +66,26 @@
             </div>
             @endif
 
+            @auth('web')
+                <div class="user-menu mobile-only">
+                    <a href="{{ route('reports.my') }}" class="btn white">Meus Relatos</a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn red">Sair</button>
+                    </form>
+                </div>
+            @endauth
+
+            @auth('agent')
+                <div class="user-menu mobile-only">
+                    <a href="{{ route('dashboard') }}" class="btn white active">Dashboard</a>
+                    <form method="POST" action="{{ route('agent.logout') }}">
+                        @csrf
+                        <button type="submit" class="btn red">Sair</button>
+                    </form>
+                </div>
+            @endauth
+
         </nav>
 
         <!-- Botões / dropdown fora do nav -->
@@ -115,8 +135,8 @@
             $totalPendentes = $reportsCollection->where('status','pendente')->count();
             $totalAndamento = $reportsCollection->where('status','em-andamento')->count();
             $totalConcluidos = $reportsCollection->where('status','concluido')->count();
-            // urgentes: aqui eu considerarei 'urgente' se campo 'urgente' existir e for truthy
-            $totalUrgentes = $reportsCollection->where('urgente', true)->count();
+            // urgente se apoios >= 10
+            $totalUrgentes = $reportsCollection->where('apoios', '>=', 10)->count();
         @endphp
 
         <div class="stats-grid">
@@ -158,13 +178,17 @@
                     <button class="filter-btn" data-filter="pendente">Pendentes</button>
                     <button class="filter-btn" data-filter="em-andamento">Em Andamento</button>
                     <button class="filter-btn" data-filter="concluido">Concluídos</button>
+                    <button class="filter-btn" data-filter="urgente">Urgentes</button>
                 </div>
 
                 <div id="lista-relatos">
-                    {{-- Se quiser, renderiza já do PHP (progressive enhancement), mas o JS também preencherá --}}
+                    {{-- Itens iniciais (serão re-renderizados por JS) --}}
                     @foreach($reportsCollection->sortByDesc('created_at') as $r)
                         <div class="relato-item" data-lat="{{ $r['latitude'] ?? '' }}" data-lng="{{ $r['longitude'] ?? '' }}" data-status="{{ $r['status'] ?? '' }}" onclick="focusOnMapFromElem(this)">
-                            <div><strong>#{{ $r['id'] ?? $r['titulo'] ?? '' }}</strong> — {{ \Illuminate\Support\Str::limit($r['descricao'] ?? '', 120) }}</div>
+                            <div>
+                                <strong>#{{ $r['id'] ?? '' }}</strong> — {{ \Illuminate\Support\Str::limit($r['descricao'] ?? '', 120) }}
+                                @if($r['urgente']) <span class="urgencia-badge" style="background:#d62828;color:#fff;padding:2px 5px;border-radius:4px;font-size:0.7rem;">URGENTE</span> @endif
+                            </div>
                             <small>{{ ($r['logradouro'] ?? '') . ' ' . ($r['bairro'] ?? '') . ' - ' . ($r['localidade'] ?? '') }}</small>
                         </div>
                     @endforeach
@@ -173,9 +197,9 @@
 
             <div>
                 <div class="card" style="margin-bottom: 25px;">
-                    <h2>Prioridade Alta</h2>
+                    <h2>Prioridade Alta (Urgentes)</h2>
                     <ul class="prioridade-lista" id="lista-prioridades">
-                        @foreach($reportsCollection->where('urgente', true)->take(8) as $u)
+                        @foreach($reportsCollection->where('apoios', '>=', 10)->take(8) as $u)
                             <li class="prioridade-item" onclick="jumpToCoords({{ $u['latitude'] ?? 'null' }}, {{ $u['longitude'] ?? 'null' }})">
                                 <div class="info">
                                     <div class="titulo">{{ \Illuminate\Support\Str::limit($u['descricao'] ?? '', 80) }}</div>
@@ -186,10 +210,10 @@
                     </ul>
                 </div>
 
-                <div class="card">
+                <!-- <div class="card">
                     <h2>Relatos por Categoria</h2>
                     <div class="chart-container" id="chart"></div>
-                </div>
+                </div> -->
             </div>
         </div>
     </main>
@@ -225,31 +249,35 @@
 
     <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // Recebe relatos do backend (blade converte)
         const relatosRaw = @json($reportsCollection->values());
-        // Normaliza e filtra apenas records com lat/lng válidos
-        const relatos = relatosRaw.map(r => ({
-            id: r.id ?? null,
-            descricao: r.descricao ?? r.titulo ?? '',
-            status: r.status ?? '',
-            logradouro: r.logradouro ?? '',
-            bairro: r.bairro ?? '',
-            localidade: r.localidade ?? '',
-            created_at: r.created_at ?? r.createdAt ?? null,
-            urgente: !!r.urgente,
-            lat: r.latitude ? parseFloat(r.latitude) : null,
-            lng: r.longitude ? parseFloat(r.longitude) : null
-        }));
 
-        // ---- Helpers ----
-        function hasValidCoords(item){ return item.lat !== null && !isNaN(item.lat) && item.lng !== null && !isNaN(item.lng); }
+        const relatos = relatosRaw.map(r => {
+            const apoios = parseInt(r.apoios ?? 0);
+            const isUrgente = apoios >= 10 || r.urgente === true || r.urgente === 1;
 
-        // ---------- Inicializa mapa de relatos ----------
+            return {
+                id: r.id ?? null,
+                descricao: r.descricao ?? r.titulo ?? '',
+                status: r.status ?? '',
+                logradouro: r.logradouro ?? '',
+                bairro: r.bairro ?? '',
+                localidade: r.localidade ?? '',
+                created_at: r.created_at ?? r.createdAt ?? null,
+                apoios,
+                urgente: isUrgente,
+                lat: r.latitude ? parseFloat(r.latitude) : null,
+                lng: r.longitude ? parseFloat(r.longitude) : null
+            };
+        });
+
+        function hasValidCoords(item){
+            return item.lat !== null && !isNaN(item.lat) && item.lng !== null && !isNaN(item.lng);
+        }
+
+        // ---------- Mapa ----------
         const map = L.map('map').setView([-23.55, -46.63], 10);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors' }).addTo(map);
-
         const markers = L.markerClusterGroup();
-
         const statusColors = { 'pendente':'#FF9B54', 'em-andamento':'#7180B9', 'concluido':'#333' };
 
         relatos.forEach(r => {
@@ -262,83 +290,129 @@
                 iconAnchor: [9,9]
             });
             const marker = L.marker([r.lat, r.lng], { icon });
-            marker.bindPopup(`<div class="popup-content"><h3>${escapeHtml(r.descricao)}</h3><div>${escapeHtml((r.logradouro||'') + ' ' + (r.bairro||'') + ' - ' + (r.localidade||''))}</div><small>${r.created_at ? new Date(r.created_at).toLocaleDateString() : ''}</small></div>`);
+            marker.bindPopup(`
+                <div class="popup-content">
+                    <h3>${escapeHtml(r.descricao)}</h3>
+                    <div>${escapeHtml((r.logradouro||'') + ' ' + (r.bairro||'') + ' - ' + (r.localidade||''))}</div>
+                    <small>${r.created_at ? new Date(r.created_at).toLocaleDateString() : ''}</small>
+                </div>
+            `);
             markers.addLayer(marker);
         });
-
         map.addLayer(markers);
-
-        // centraliza mapa nos bounds se tiver marcadores
         if (markers.getLayers().length) {
-            try {
-                map.fitBounds(markers.getBounds().pad(0.2));
-            } catch(e){ console.warn('fitBounds:', e); }
+            try { map.fitBounds(markers.getBounds().pad(0.2)); } catch(e){}
         }
 
-        // ---------- Inicializa mapa de calor ----------
+        // ---------- Heatmap ----------
         const heatmapMap = L.map('heatmap').setView(map.getCenter(), map.getZoom());
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '© OpenStreetMap contributors', opacity: 0.9
         }).addTo(heatmapMap);
-
-        // Filtra relatos com coordenadas válidas
         const heatData = relatos.filter(hasValidCoords).map(r => [
             r.lat,
             r.lng,
-            r.urgente ? 1.0 : 0.6 // intensidade um pouco maior para urgentes
+            r.urgente ? 1.0 : 0.6
         ]);
-
         if (heatData.length) {
             const heat = L.heatLayer(heatData, {
-                 radius: 20,       // tamanho dos "pontos" de calor
-                 blur: 25,         // suaviza a borda (arredonda)
-                 maxZoom: 13,      // mantém forma ao diminuir zoom
-                 minOpacity: 0.3,  // deixa o mapa mais leve e transparente
-                 gradient: {
-                    0.1: 'rgba(0, 0, 255, 0.2)',    // azul claro
-                    0.3: 'rgba(0, 255, 255, 0.4)',  // ciano
-                    0.5: 'rgba(255, 255, 0, 0.5)',  // amarelo
-                    0.7: 'rgba(255, 128, 0, 0.6)',  // laranja
-                    1.0: 'rgba(255, 0, 0, 0.7)'     // vermelho vivo no centro
-        }
+                radius: 20, blur: 25, maxZoom: 13, minOpacity: 0.3,
+                gradient: {
+                    0.1: 'rgba(0, 0, 255, 0.2)',
+                    0.3: 'rgba(0, 255, 255, 0.4)',
+                    0.5: 'rgba(255, 255, 0, 0.5)',
+                    0.7: 'rgba(255, 128, 0, 0.6)',
+                    1.0: 'rgba(255, 0, 0, 0.7)'
+                }
             }).addTo(heatmapMap);
-
-            // Ajusta visualização automática
-            try {
-                heatmapMap.fitBounds(L.latLngBounds(heatData.map(p => [p[0], p[1]])));
-            } catch (e) {}
-        } else {
-            console.warn('Nenhum ponto de calor disponível');
+            try { heatmapMap.fitBounds(L.latLngBounds(heatData.map(p => [p[0], p[1]]))); } catch(e){}
         }
 
-        // ---------- Renderiza listas com JS (ainda tem os itens do blade, mas isso re-renderiza/filtra) ----------
-        function renderRelatos(filter='todos'){
+        // ---------- Render Relatos ----------
+        function renderRelatos(filtro='todos'){
             const container = document.getElementById('lista-relatos');
             const list = relatos.filter(r => {
-                if (filter==='todos') return true;
-                return (r.status === filter);
-            }).sort((a,b) => (new Date(b.created_at||0) - new Date(a.created_at||0)));
+                if (filtro === 'todos') return true;
+                if (filtro === 'urgente') return !!r.urgente;
+                return r.status === filtro;
+            }).sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+
             container.innerHTML = list.map(r => `
-                <div class="relato-item" data-lat="${r.lat ?? ''}" data-lng="${r.lng ?? ''}" data-status="${r.status}">
-                    <div><strong>#${r.id ?? ''}</strong> — ${truncate(r.descricao, 120)}</div>
-                    <small>${escapeHtml(r.logradouro || '')} ${escapeHtml(r.bairro || '')} — ${escapeHtml(r.localidade || '')}</small>
+                <div class="relato-item" data-lat="${r.lat}" data-lng="${r.lng}">
+                    <div class="relato-info">
+                        <div><strong>#${r.id}</strong> — ${escapeHtml(r.descricao?.slice(0,120) ?? '')}
+                            ${r.urgente ? '<span style="background:#d62828;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.7rem;margin-left:8px;">URGENTE</span>' : ''}
+                        </div>
+                        <small>${escapeHtml(r.logradouro ?? '')} - ${escapeHtml(r.localidade ?? '')}</small>
+                    </div>
+                    <div class="relato-actions">
+                        <a href="/relatos/${r.id}/" class="btn-icon" title="Ver detalhes">👁️</a>
+                        <button class="btn-icon menu-btn" title="Mais opções" data-id="${r.id}">⋮</button>
+                        <div class="dropdown-menu-status" id="menu-${r.id}">
+                            <button class="status-option" data-status="pendente">Pendente</button>
+                            <button class="status-option" data-status="em-andamento">Em Andamento</button>
+                            <button class="status-option" data-status="concluido">Concluído</button>
+                        </div>
+                    </div>
                 </div>
             `).join('');
-            // adiciona listeners para foco
-            container.querySelectorAll('.relato-item').forEach(el => el.addEventListener('click', ()=> focusOnMapFromElem(el)));
-        }
-        renderRelatos();
 
-        // filtros
+            // Eventos dos botões de menu (⋮)
+            document.querySelectorAll('.menu-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const menu = document.getElementById(`menu-${btn.dataset.id}`);
+                    document.querySelectorAll('.dropdown-menu-status').forEach(m => m.classList.remove('active'));
+                    menu.classList.toggle('active');
+                });
+            });
+
+            // Fecha menus ao clicar fora
+            document.addEventListener('click', () => {
+                document.querySelectorAll('.dropdown-menu-status').forEach(m => m.classList.remove('active'));
+            });
+
+            // Ações de alterar status
+            document.querySelectorAll('.status-option').forEach(opt => {
+                opt.addEventListener('click', async () => {
+                    const relatoId = opt.closest('.dropdown-menu-status').id.replace('menu-', '');
+                    const novoStatus = opt.dataset.status;
+
+                    try {
+                        const res = await fetch(`/dashboard/relatos/${relatoId}/status`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify({ status: novoStatus })
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            alert(`Status do relato #${relatoId} alterado para ${novoStatus}.`);
+                            location.reload();
+                        } else {
+                            alert('Erro ao alterar status.');
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert('Erro de conexão.');
+                    }
+                });
+            });
+        }
+
+        renderRelatos();
+        document.getElementById('stat-urgente').textContent = relatos.filter(r => !!r.urgente).length;
+
         document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', function(e){
+            btn.addEventListener('click', function(){
                 document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
                 this.classList.add('active');
                 renderRelatos(this.dataset.filter);
             });
         });
 
-        // Função ao clicar na lista: centraliza no marker (se tiver coords)
         window.focusOnMapFromElem = function(elem){
             const lat = parseFloat(elem.dataset.lat);
             const lng = parseFloat(elem.dataset.lng);
@@ -355,9 +429,31 @@
             map.setView([lat, lng], 18);
         };
 
-        // pequenas helpers
-        function truncate(s, n){ return s.length>n? s.slice(0,n-1)+'…': s; }
-        function escapeHtml(unsafe){ return String(unsafe||'').replace(/[&<>"'`]/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;', '`':'&#96;' })[c]); }
+        function escapeHtml(unsafe){
+            return String(unsafe||'').replace(/[&<>"'`]/g,
+                c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;', '`':'&#96;' })[c]);
+        }
+    });
+
+    // ---------- MENU ----------
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const dropdown = toggle.parentElement;
+            document.querySelectorAll('.dropdown').forEach(d => {
+                if (d !== dropdown) d.classList.remove('active');
+            });
+            dropdown.classList.toggle('active');
+        });
+    });
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
     });
     </script>
 </body>

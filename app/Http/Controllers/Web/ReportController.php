@@ -52,21 +52,39 @@ class ReportController extends Controller
     }
 
     // Lista todos os relatos
-    public function index()
+    public function index(Request $request)
     {
-        $reports = Report::latest()->get();
-        return view('web/relatos', compact('reports'));
+        $status = $request->query('status');
+
+        $query = Report::query()->latest();
+
+        if ($status && $status !== 'todos') {
+            $query->where('status', $status);
+        }
+
+        // Paginação (ex: 6 por página)
+        $reports = $query->paginate(12)->withQueryString();
+
+        return view('web.relatos', compact('reports', 'status'));
     }
+
 
     // Lista apenas relatos do usuário logado
-    public function meusRelatos()
+    public function meusRelatos(Request $request)
     {
-        $reports = Report::where('user_id', Auth::id())
-                         ->latest()
-                         ->get();
+        $status = $request->query('status');
 
-        return view('web/meus-relatos', compact('reports'));
+        $query = Report::where('user_id', Auth::id())->latest();
+
+        if ($status && $status !== 'todos') {
+            $query->where('status', $status);
+        }
+
+        $reports = $query->paginate(12)->withQueryString();
+
+        return view('web.meus-relatos', compact('reports', 'status'));
     }
+
 
     // Exibe o formulário de edição
     public function edit($id)
@@ -139,4 +157,62 @@ class ReportController extends Controller
 
         return redirect()->route('reports.my')->with('success', 'Relato excluído com sucesso!');
     }
+
+    // Incrementar apoios de um relato
+    public function apoiar($id)
+    {
+        $user = auth()->user();
+
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Você precisa estar logado para apoiar um relato.'
+            ], 401);
+        }
+
+        $report = Report::findOrFail($id);
+        $usuarios = $report->usuarios_apoiaram ?? [];
+
+        // Evita duplicar apoios do mesmo usuário
+        if (in_array($user->id, $usuarios)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Você já apoiou este relato.'
+            ]);
+        }
+
+        // Incrementa e salva
+        $report->apoios = ($report->apoios ?? 0) + 1;
+        $usuarios[] = $user->id;
+        $report->usuarios_apoiaram = $usuarios;
+
+        if ($report->apoios >= 10) {
+        $report->urgente = true;
+    } else {
+        $report->urgente = false;
+    }
+    
+        $report->save();
+
+        return response()->json([
+            'success' => true,
+            'apoios' => $report->apoios,
+            'urgente' => $report->urgente,
+        ]);
+    }
+
+    // Exibe detalhes do relato (apenas para agentes)
+    public function show($id)
+    {
+        // Permite apenas agentes verem os detalhes
+        if (!auth('agent')->check()) {
+            abort(403, 'Acesso não autorizado');
+        }
+
+        // Busca o relato pelo ID
+        $report = Report::findOrFail($id);
+
+        return view('web/reportsShow', compact('report'));
+    }
+
 }

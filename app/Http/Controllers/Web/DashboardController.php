@@ -12,9 +12,43 @@ class DashboardController extends Controller
     {
         // Busca relatos com coordenadas
         $relatos = Report::whereNotNull('latitude')
-            ->whereNotNull('longitude')
-            ->get(['id', 'titulo', 'descricao', 'status', 'logradouro', 'bairro', 'localidade', 'referencia', 'latitude', 'longitude', 'created_at']);
+    ->whereNotNull('longitude')
+    ->get([
+        'id',
+        'titulo',
+        'descricao',
+        'status',
+        'logradouro',
+        'bairro',
+        'localidade',
+        'referencia',
+        'latitude',
+        'longitude',
+        'apoios',
+        'urgente',
+        'created_at'
+    ]);
+
+
+
+        // Atualiza flag de urgência com base em apoios (garante consistência)
+        foreach ($relatos as $relato) {
+            $isUrgente = $relato->apoios >= 10;
+            if ($relato->urgente !== $isUrgente) {
+                $relato->urgente = $isUrgente;
+                $relato->saveQuietly();
+            }
+        }
 
         return view('web/dashboard', compact('relatos'));
+    }
+
+    public function atualizarStatus(Request $request, $id)
+    {
+        $report = Report::findOrFail($id);
+        $report->status = $request->input('status');
+        $report->save();
+
+        return response()->json(['success' => true]);
     }
 }

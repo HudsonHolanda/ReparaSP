@@ -210,93 +210,269 @@ body {
 
 /* Estilização dos Cards */
 
-.relatos {
-      --bg: #ffffff;
-      --text: #0f172a;           /* slate-900 */
-      --muted: #475569;          /* slate-600 */
-      --card: #ffffff;
-      --card-border: #e2e8f0;    /* slate-200 */
-      --shadow: 0 10px 20px rgba(2, 6, 23, .06);
-      --accent: #7084C6;         /* azul acessível */
-      --success: #16a34a;
-      --warning: #f59e0b;
-      --danger: #dc2626;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      background: var(--bg);
-      color: var(--text);
-      padding: clamp(16px, 3vw, 40px);
-    }
-    .relatos .header {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
-      background-color: transparent;
-    }
-    .relatos h2#titulo-relatos {
-      margin: 0;
-      font-size: clamp(24px, 4vw, 40px);
-      letter-spacing: -0.02em;
-      font-weight: 800;
-      color: #343d4e;
-    }
-    .relatos .sub { color: var(--muted); font-size: 0.95rem; }
+.main-content {
+  flex: 1;
+  padding: 40px 5%;
+  background-color: #f8f9fa;
+}
 
-    /* Barra de filtros (opcional) */
-    .relatos .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-    .relatos .chip {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 12px; border: 1px solid var(--card-border); border-radius: 999px;
-      background: var(--card-border); cursor: pointer; font-size: .9rem; color: var(--muted);
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .relatos .chip:focus-visible, .relatos .chip:hover { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,.1); color: var(--text); }
+/* Cabeçalho */
+.relatos .header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 30px;
+  gap: 20px;
+}
 
-    /* Grid de cards */
-    .relatos .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(12px, 2vw, 20px);
-      margin-top: 16px;
-    }
-    @media (min-width: 640px){ .relatos .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px){ .relatos .grid { grid-template-columns: repeat(3, 1fr); } }
+.relatos h2 {
+  font-size: 2rem;
+  color: #222;
+}
 
-    .relatos .card {
-      background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; overflow: clip;
-      box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 220px;
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .relatos .card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(2,6,23,.10); border-color: #cbd5e1; }
+.relatos .sub {
+  font-size: 1rem;
+  color: #666;
+}
 
-    .relatos .thumb { aspect-ratio: 16/9; width: 100%; object-fit: cover; background: #f1f5f9; }
+.relatos .card {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
 
-    .relatos .body { padding: 16px clamp(14px, 2vw, 18px); display: grid; gap: 10px; flex: 1; }
-    .relatos .title { font-size: 1.1rem; font-weight: 700; line-height: 1.2; margin: 0; }
-    .relatos .desc { color: var(--muted); font-size: .95rem; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Filtros */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
-    .relatos .meta { display:flex; flex-wrap: wrap; gap: 8px 12px; font-size:.85rem; color: var(--muted); }
-    .relatos .meta .dot { width:6px; height:6px; border-radius:999px; background:#94a3b8; display:inline-block; }
+.filters .chip.active {
+  background: #0077b6;
+  color: #fff;
+}
 
-    .relatos .tags { display:flex; flex-wrap: wrap; gap:6px; }
-    .relatos .tag { padding:4px 8px; border-radius:999px; background:#eff6ff; color:#1d4ed8; border:1px solid #dbeafe; font-size:.8rem; }
+.chip {
+  background: #e9ecef;
+  color: #333;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
 
-    .relatos .status { font-weight:700; font-size:.85rem; }
-    .relatos .status[data-level="alta"] { color: var(--danger); }
-    .relatos .status[data-level="media"]{ color: var(--warning); }
-    .relatos .status[data-level="baixa"]{ color: var(--success); }
+.chip.active,
+.chip:hover {
+  background: #1e90ff;
+  color: #fff;
+}
 
-    .relatos .footer { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top: auto; }
-    .relatos .btn {
-      display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:12px;
-      background: var(--accent); color:#fff; border: none; font-weight: 600; text-decoration: none;
-      transition: filter .15s ease, transform .05s ease;
-    }
-    .relatos .btn:hover { filter: brightness(1.05); }
-    .relatos .btn:active { transform: translateY(1px); }
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+}
 
-    .relatos .counter { font-size:.85rem; color:var(--bg); }
+/* Card */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.thumb {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Corpo do card */
+.body {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.titulo {
+  font-size: 1.2rem;
+  color: #222;
+  margin-bottom: 6px;
+}
+
+.descricao {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+/* Metadados */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #666;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #aaa;
+}
+
+/* Status */
+.status {
+  font-weight: 600;
+  text-transform: capitalize;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #fff;
+}
+
+.status.pendente {
+  background-color: #ff9b54;
+}
+
+.status.em-andamento {
+  background-color: #7180b9;
+}
+
+.status.concluido {
+  background-color: #4caf50;
+}
+
+/* Tags */
+.tags {
+  margin-bottom: 14px;
+}
+
+.tag {
+  background: #f0f0f0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #333;
+}
+
+/* Rodapé do card */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.btn {
+  background: #1e90ff;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #006edc;
+}
+
+.counter {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+/* Paginação */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.page-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #f2f2f2;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.page-link:hover {
+  background: #007bff;
+  color: #fff;
+}
+
+.page-link.active {
+  background: #007bff;
+  color: #fff;
+  pointer-events: none;
+}
+
+.page-link.disabled {
+  background: #e0e0e0;
+  color: #999;
+  pointer-events: none;
+}
+
+/* Botões de Apoio */
+.support-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.support-btn.active {
+    background-color: #16a34a;
+}
+.support-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .relatos .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filters {
+    justify-content: flex-start;
+  }
+}
+
+
 
 /* FOOTER */
 .footer {
@@ -410,6 +586,17 @@ body {
         }
     }
 
+    #mobileAuth {
+        display: flex;
+        flex-direction: column; /* empilha um abaixo do outro */
+        align-items: stretch;   /* faz os botões ocuparem toda a largura */
+        gap: 10px;              /* espaço entre os botões */
+    }
+    #mobileAuthButton {
+        width: 100%;
+        text-align: center;
+    }
+
     .mobile-only {
         display: flex;
     }
@@ -438,5 +625,35 @@ body {
         padding: 1rem;
     }
 
-    
+    .relatos .header {
+    margin-top: 70px; /* ou 80px dependendo da altura do seu header */
+    text-align: center;
+    }
+
+    .relatos .filters {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    }
+
+    .relatos .filters .chip {
+    font-size: 13px;
+    padding: 6px 12px;
+    }
+}
+
+
+/* --- Correção de sobreposição com o menu hambúrguer --- */
+.header,
+.relatos .header,
+.relatos .filters {
+  position: relative;
+  z-index: 1;
+}
+
+/* Garante que o menu hambúrguer fique acima de tudo */
+.hamburger,
+#nav-menu.active {
+  position: relative;
+  z-index: 9999;
 }
