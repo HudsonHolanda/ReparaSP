@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>419 - Sessão expirada</title>
-  <link rel="stylesheet" href="{{ asset('assets/css/errors.css') }}">
+  <link rel="stylesheet" href="https://reparasp.up.railway.app/assets/css/errors.css">
 </head>
 <body>
   <div class="error-container">

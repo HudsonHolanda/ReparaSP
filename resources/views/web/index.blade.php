@@ -226,7 +226,7 @@
                     <div class="team-section">
                         <h3>🎓 Orientadores</h3>
                         <ul>
-                            <li>Prof. Luís Ricardo de Oliveira 1</li>
+                            <li>Prof. Luís Ricardo de Oliveira</li>
                             <li>Coord. Wesley Castanha de Lima</li>
                         </ul>
                     </div>
