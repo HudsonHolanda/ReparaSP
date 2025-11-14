@@ -150,7 +150,7 @@
                         <div class="step-number">1</div>
                         <h3>Identifique o Problema</h3>
                         <div class="step-image">
-                            <img src="https://s2-g1.glbimg.com/pG0doBRpzGLuYOpZuS1Q6ExEAmY=/0x0:1700x1065/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2018/U/g/UbZ9sdSCaMMbIDUaTa9g/homem-no-buraco1.jpg" alt="Imagem de Tutorial 1">
+                            <img src="https://reparasp.up.railway.app/assets/img/identificando_problema.png" alt="Imagem de Tutorial 1">
                         </div>
                         <p>Encontrou um buraco na rua, iluminação quebrada, lixo acumulado ou outro problema? Tire uma foto clara do local.</p>
                     </div>
@@ -159,7 +159,7 @@
                         <div class="step-number">2</div>
                         <h3>Acesse a Plataforma</h3>
                         <div class="step-image">
-                            <img src="https://thumbs.dreamstime.com/b/pessoa-acessando-p%C3%A1gina-fgts-salvador-bahia-brasil-de-dezembro-com-telefone-celular-tentando-acessar-na-caixa-econ%C3%B4mica-site-204317240.jpg" alt="Imagem de Tutorial 2">
+                            <img src="https://reparasp.up.railway.app/assets/img/tutorial_login.png" alt="Imagem de Tutorial 2">
                         </div>
                         <p>Entre na plataforma ReparaSP e faça seu login/cadastro. O processo é simples e intuitivo.</p>
                     </div>
@@ -177,7 +177,7 @@
                         <div class="step-number">4</div>
                         <h3>Envie a Foto</h3>
                         <div class="step-image">
-                            <img src="https://img.freepik.com/fotos-premium/homem-feliz-tirando-selfie-andando-na-rua-da-cidade-cara-sorridente-olhando-para-a-camera-do-lado-de-fora_672594-1381.jpg" alt="Imagem de Tutorial 4">
+                            <img src="https://reparasp.up.railway.app/assets/img/tutorial-4.png" alt="Imagem de Tutorial 4">
                         </div>
                         <p>Faça o upload da foto do problema. Nossa plataforma aceita diversos formatos de imagem.</p>
                     </div>
@@ -186,7 +186,7 @@
                         <div class="step-number">5</div>
                         <h3>Adicione Informações</h3>
                         <div class="step-image">
-                            <img src="https://assets-blog.pagseguro.uol.com.br/wp-content/2022/07/emprestar-seu-cartao-de-credito-min.jpg" alt="Imagem de Tutorial 5">
+                            <img src="https://reparasp.up.railway.app/assets/img/tutorial-5.png" alt="Imagem de Tutorial 5">
                         </div>
                         <p>Informe a localização exata e adicione uma breve descrição para facilitar a identificação do problema.</p>
                     </div>
@@ -195,7 +195,7 @@
                         <div class="step-number">6</div>
                         <h3>Acompanhe o Status</h3>
                         <div class="step-image">
-                            <img src="https://www.psicologosberrini.com.br/wp-content/uploads/nomofobia-2.jpg" alt="Imagem de Tutorial 6">
+                            <img src="https://reparasp.up.railway.app/assets/img/tutorial-6.png" alt="Imagem de Tutorial 6">
                         </div>
                         <p>Receba atualizações sobre seu reporte e acompanhe quando o problema for encaminhado e resolvido!</p>
                     </div>
