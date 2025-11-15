@@ -117,12 +117,12 @@
         <section class="logos">
             <div class="logos-grid">
                 <div class="logo-item">
-                    <a href="https://github.com">
+                    <a href="https://github.com/HudsonHolanda/ReparaSP">
                         <img src="https://github.githubassets.com/assets/GitHub-Mark-ea2971cee799.png" alt="Logo 1">
                     </a>
                 </div>
                 <div class="logo-item">
-                    <a href="https://instagram.com">
+                    <a href="https://www.instagram.com/repara_sp?igsh=amR5bDJseXVtYW1k&utm_source=qr">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/120px-Instagram_logo_2016.svg.png" alt="Logo 2"  style="max-width: 50%; max-height: 50%;">
                     </a>
                 </div>
