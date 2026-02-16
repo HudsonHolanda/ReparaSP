@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Dashboard - ReparaSP</title>
 
-    <link href="https://reparasp.up.railway.app/assets/css/dashboard.css" rel="stylesheet"/>
+    @vite(['resources/css/pages/dashboard.css'])
     {{-- Leaflet CSS e MarkerCluster CSS (CDN único) --}}
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="" crossorigin=""/>
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
