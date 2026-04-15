@@ -8,6 +8,8 @@ services:
     env_file: .env
     depends_on:
       - db
+    volumes:
+      - repara-sp-storage:/var/www/html/storage
     environment:
       - DB_HOST=db
       - DB_DATABASE=${DB_DATABASE}
@@ -30,4 +32,5 @@ services:
       - 127.0.0.1:3306:3306
 
 volumes:
+  repara-sp-storage:
   repara-sp-data:
