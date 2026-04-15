@@ -1,0 +1,10 @@
+/node_modules
+/vendor
+/.git
+/.idea
+/.vscode
+.env
+.env.backup
+.editorconfig
+docker-compose.yml
+Dockerfile
