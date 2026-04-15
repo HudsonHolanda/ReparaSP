@@ -42,8 +42,8 @@ return [
         ],
 
         'agent' => [
-        'driver' => 'session',
-        'provider' => 'agents',
+            'driver' => 'session',
+            'provider' => 'agents',
         ],
     ],
 
@@ -69,15 +69,9 @@ return [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', App\Models\User::class),
         ],
-
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
-
         'agents' => [
-        'driver' => 'eloquent',
-        'model' => App\Models\Agent::class,
+            'driver' => 'eloquent',
+            'model' => App\Models\Agent::class,
         ],
     ],
 
